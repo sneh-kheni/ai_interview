@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1031423703584",
+    "project_id": "ai-interview-5424a",
+    "storage_bucket": "ai-interview-5424a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1031423703584:android:f36461de6465dd606dda45",
+        "android_client_info": {
+          "package_name": "com.sneh.ai_interview"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1031423703584-50p7rjnsd0qqketgp810ks09unm7s1f3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sneh.ai_interview",
+            "certificate_hash": "565cdf1cc90ece45a30003b26052da7ab7f616b5"
+          }
+        },
+        {
+          "client_id": "1031423703584-v0lrp393t5oe1jmrcvrbhci0pe9jcnqo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVO03OHecU9_7pE_j8gD8qXOImiYEKhZ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1031423703584-v0lrp393t5oe1jmrcvrbhci0pe9jcnqo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

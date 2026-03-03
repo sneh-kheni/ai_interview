@@ -1,0 +1,33 @@
+# Flutter
+.build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+
+# Android
+android/.gradle/
+android/app/build/
+android/build/
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# MacOS
+macos/Pods/
+
+# Windows/Linux
+linux/build/
+windows/build/
+
+# Misc
+*.log
+*.iml
+.idea/
+.metadata
