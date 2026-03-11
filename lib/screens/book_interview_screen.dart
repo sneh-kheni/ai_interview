@@ -966,7 +966,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
       );
 
       // 6. Send SMS to interviewee
-      bool intervieweeSmsSuccess = await SmsService.sendIntervieweeConfirmation(
+      await SmsService.sendIntervieweeConfirmation(
         intervieweePhone: intervieweePhone,
         intervieweeName: intervieweeName,
         interviewerName: interviewerName,

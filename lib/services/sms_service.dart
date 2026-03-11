@@ -22,22 +22,6 @@ class SmsService {
       // Clean phone number (remove spaces, dashes, etc.)
       String cleanPhone = interviewerPhone.replaceAll(RegExp(r'[^0-9+]'), '');
 
-      // Message for interviewer
-      String message = """
-Hello $interviewerName,
-
-New Interview Booking! 🎯
-
-Interviewee: $intervieweeName
-Date: $interviewDate
-Time: $interviewTime
-Booking ID: $bookingId
-
-Login to your dashboard for more details.
-
-- AI Interview Prep
-""";
-
       // Send via MSG91 (example implementation)
       final response = await http.post(
         Uri.parse('https://api.msg91.com/api/v5/flow/'),
@@ -82,23 +66,6 @@ Login to your dashboard for more details.
   }) async {
     try {
       String cleanPhone = intervieweePhone.replaceAll(RegExp(r'[^0-9+]'), '');
-
-      String message = """
-Hello $intervieweeName,
-
-Your interview is confirmed! ✅
-
-Interviewer: $interviewerName
-Date: $interviewDate
-Time: $interviewTime
-Booking ID: $bookingId
-
-Meeting Link: $meetingLink
-
-Join 5 minutes early. Good luck!
-
-- AI Interview Prep
-""";
 
       final response = await http.post(
         Uri.parse('https://api.msg91.com/api/v5/flow/'),

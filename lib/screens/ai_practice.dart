@@ -714,7 +714,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
         // Fallback parsing if LLM returned plain text
         aiData = {
           "score": 85,
-          "text": feedbackResponse.length > 100 ? feedbackResponse.substring(0, 100) + '...' : feedbackResponse,
+          "text": feedbackResponse.length > 100 ? '${feedbackResponse.substring(0, 100)}...' : feedbackResponse,
           "emoji": "🤖"
         };
       }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'book_interview_screen.dart';
 import 'resume_analyzer.dart';
 import 'ai_practice.dart';
-import 'questions_library.dart';
 import 'find_opportunities.dart';
 import 'interview_tips.dart';
 import 'how_it_works_screen.dart';
@@ -549,54 +548,4 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
     );
   }
   // Inside _DashboardScreenState
-
-  Widget _buildFeatureGrid() {
-    final List<Map<String, dynamic>> modules = [
-      {"title": "Book Mock", "subtitle": "Real Interviewer", "icon": Icons.videocam, "color": AppColors.primary, "screen": const BookInterviewScreen()},
-      {"title": "Study Mode", "subtitle": "Knowledge Base", "icon": Icons.menu_book_rounded, "color": AppColors.success, "screen": const QuestionsLibraryScreen()},
-      {"title": "AI Practice", "subtitle": "Timed Simulation", "icon": Icons.psychology, "color": AppColors.warning, "screen": const AIPracticeScreen()},
-      {"title": "Analyzer", "subtitle": "Resume Score", "icon": Icons.description, "color": AppColors.accentPink, "screen": const ResumeAnalyzerScreen()},
-    ];
-
-    return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      sliver: SliverGrid(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2, crossAxisSpacing: 16, mainAxisSpacing: 16, childAspectRatio: 1.1,
-        ),
-        delegate: SliverChildBuilderDelegate(
-              (context, index) => _buildModuleCard(modules[index]),
-          childCount: modules.length,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildModuleCard(Map<String, dynamic> mod) {
-    return GestureDetector(
-      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => mod['screen'])),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: Colors.grey.shade200),
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 10, offset: const Offset(0, 4))],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(color: mod['color'].withValues(alpha: 0.1), borderRadius: BorderRadius.circular(10)),
-              child: Icon(mod['icon'], color: mod['color'], size: 24),
-            ),
-            const Spacer(),
-            Text(mod['title'], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-            Text(mod['subtitle'], style: const TextStyle(fontSize: 11, color: Colors.grey)),
-          ],
-        ),
-      ),
-    );
-  }
 }

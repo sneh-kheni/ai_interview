@@ -178,7 +178,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(color: const Color(0xFFF5F7FA), borderRadius: BorderRadius.circular(16)),
       child: DropdownButtonFormField<String>(
-        value: value,
+        initialValue: value,
         decoration: InputDecoration(prefixIcon: Icon(icon, color: const Color(0xFF6366F1)), border: InputBorder.none),
         items: items.map((job) => DropdownMenuItem(value: job, child: Text(job))).toList(),
         onChanged: onChanged,

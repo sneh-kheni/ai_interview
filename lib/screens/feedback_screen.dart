@@ -313,7 +313,7 @@ class FeedbackScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     ...(feedbackData['improvementPlan']['resources'] as List<String>)
                         .map((resource) => _buildResourceItem(resource))
-                        .toList(),
+                        ,
                   ],
                 ),
               ),
@@ -465,7 +465,7 @@ class FeedbackScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          ...items.map((item) => _buildListItem(item, color)).toList(),
+          ...items.map((item) => _buildListItem(item, color)),
         ],
       ),
     );
