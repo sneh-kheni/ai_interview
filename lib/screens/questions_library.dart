@@ -82,7 +82,7 @@ class QuestionsLibraryScreen extends StatelessWidget {
                   height: 120,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withOpacity(0.05),
+                    color: Colors.white.withValues(alpha: 0.05),
                   ),
                 ),
               ),
@@ -94,7 +94,7 @@ class QuestionsLibraryScreen extends StatelessWidget {
                   height: 60,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withOpacity(0.04),
+                    color: Colors.white.withValues(alpha: 0.04),
                   ),
                 ),
               ),
@@ -195,7 +195,7 @@ class _TopicCard extends StatelessWidget {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                color: topic.color.withOpacity(0.1),
+                color: topic.color.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Center(
@@ -280,7 +280,7 @@ class _QuestionCountBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
+        color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
@@ -401,7 +401,7 @@ class _QuestionListScreenState extends State<_QuestionListScreen> {
                       borderRadius: BorderRadius.circular(4),
                       child: LinearProgressIndicator(
                         value: progress,
-                        backgroundColor: Colors.white.withOpacity(0.15),
+                        backgroundColor: Colors.white.withValues(alpha: 0.15),
                         valueColor:
                         const AlwaysStoppedAnimation(Color(0xFF818CF8)),
                         minHeight: 5,
@@ -711,7 +711,7 @@ class _QuestionCardState extends State<_QuestionCard>
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: reviewed
-              ? const Color(0xFF10B981).withOpacity(0.3)
+              ? const Color(0xFF10B981).withValues(alpha: 0.3)
               : const Color(0xFFE5E7EB),
         ),
       ),
@@ -799,10 +799,10 @@ class _QuestionCardState extends State<_QuestionCard>
                         child: Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: widget.topicColor.withOpacity(0.04),
+                            color: widget.topicColor.withValues(alpha: 0.04),
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
-                                color: widget.topicColor.withOpacity(0.15)),
+                                color: widget.topicColor.withValues(alpha: 0.15)),
                           ),
                           child: Text(
                             q.shortAnswer,
@@ -1031,7 +1031,7 @@ class _DifficultyBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: difficulty.color.withOpacity(0.1),
+        color: difficulty.color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(5),
       ),
       child: Text(
@@ -1057,7 +1057,7 @@ class _TagBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: tag.color.withOpacity(0.1),
+        color: tag.color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(5),
       ),
       child: Text(

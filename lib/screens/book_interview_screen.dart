@@ -125,13 +125,13 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            const Color(0xFF10B981).withOpacity(0.1),
-                            const Color(0xFF059669).withOpacity(0.1),
+                            const Color(0xFF10B981).withValues(alpha: 0.1),
+                            const Color(0xFF059669).withValues(alpha: 0.1),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: const Color(0xFF10B981).withOpacity(0.3),
+                          color: const Color(0xFF10B981).withValues(alpha: 0.3),
                         ),
                       ),
                       child: Row(
@@ -183,7 +183,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF6366F1).withOpacity(0.1),
+                            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Icon(
@@ -235,12 +235,12 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: const Color(0xFF6366F1).withOpacity(0.2),
+                            color: const Color(0xFF6366F1).withValues(alpha: 0.2),
                             width: 2,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.05),
+                              color: Colors.black.withValues(alpha: 0.05),
                               blurRadius: 15,
                               offset: const Offset(0, 5),
                             ),
@@ -303,7 +303,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF6366F1).withOpacity(0.1),
+                            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Icon(
@@ -358,14 +358,14 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                               boxShadow: isSelected
                                   ? [
                                 BoxShadow(
-                                  color: (slot["color"] as Color).withOpacity(0.4),
+                                  color: (slot["color"] as Color).withValues(alpha: 0.4),
                                   blurRadius: 15,
                                   offset: const Offset(0, 8),
                                 ),
                               ]
                                   : [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
+                                  color: Colors.black.withValues(alpha: 0.05),
                                   blurRadius: 10,
                                   offset: const Offset(0, 4),
                                 ),
@@ -380,8 +380,8 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                                     padding: const EdgeInsets.all(12),
                                     decoration: BoxDecoration(
                                       color: isSelected
-                                          ? Colors.white.withOpacity(0.2)
-                                          : (slot["color"] as Color).withOpacity(0.1),
+                                          ? Colors.white.withValues(alpha: 0.2)
+                                          : (slot["color"] as Color).withValues(alpha: 0.1),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Icon(
@@ -409,7 +409,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: isSelected
-                                          ? Colors.white.withOpacity(0.9)
+                                          ? Colors.white.withValues(alpha: 0.9)
                                           : Colors.grey.shade600,
                                       fontSize: 11,
                                       fontWeight: FontWeight.w500,
@@ -432,7 +432,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
+                            color: Colors.black.withValues(alpha: 0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -487,7 +487,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 10,
               offset: const Offset(0, -5),
             ),
@@ -532,7 +532,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                   boxShadow: selectedSlot != null
                       ? [
                     BoxShadow(
-                      color: const Color(0xFF10B981).withOpacity(0.4),
+                      color: const Color(0xFF10B981).withValues(alpha: 0.4),
                       blurRadius: 12,
                       offset: const Offset(0, 6),
                     ),
@@ -580,7 +580,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, color: color, size: 20),
@@ -628,7 +628,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF10B981).withOpacity(0.1),
+                color: const Color(0xFF10B981).withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -704,7 +704,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                     ),
                   ],
@@ -763,10 +763,10 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFF10B981).withOpacity(0.1),
+                color: const Color(0xFF10B981).withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFF10B981).withOpacity(0.3),
+                  color: const Color(0xFF10B981).withValues(alpha: 0.3),
                 ),
               ),
               child: Row(
@@ -804,13 +804,13 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF10B981).withOpacity(0.1),
-                    const Color(0xFF059669).withOpacity(0.1),
+                    const Color(0xFF10B981).withValues(alpha: 0.1),
+                    const Color(0xFF059669).withValues(alpha: 0.1),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: const Color(0xFF10B981).withOpacity(0.3),
+                  color: const Color(0xFF10B981).withValues(alpha: 0.3),
                 ),
               ),
               child: Row(
@@ -846,7 +846,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF10B981).withOpacity(0.4),
+                    color: const Color(0xFF10B981).withValues(alpha: 0.4),
                     blurRadius: 12,
                     offset: const Offset(0, 6),
                   ),
@@ -894,7 +894,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFF6366F1).withOpacity(0.1),
+            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(icon, color: const Color(0xFF6366F1), size: 20),

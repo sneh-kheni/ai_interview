@@ -260,12 +260,12 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            const Color(0xFF6366F1).withOpacity(0.1),
-                            const Color(0xFF8B5CF6).withOpacity(0.1),
+                            const Color(0xFF6366F1).withValues(alpha: 0.1),
+                            const Color(0xFF8B5CF6).withValues(alpha: 0.1),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: const Color(0xFF6366F1).withOpacity(0.3)),
+                        border: Border.all(color: const Color(0xFF6366F1).withValues(alpha: 0.3)),
                       ),
                       child: Row(
                         children: [
@@ -324,7 +324,7 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
+                            color: Colors.black.withValues(alpha: 0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -350,7 +350,7 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                               Container(
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
-                                  color: (job["color"] as Color).withOpacity(0.1),
+                                  color: (job["color"] as Color).withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Icon(job["icon"] as IconData,
@@ -415,7 +415,7 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                                   ? [
                                 BoxShadow(
                                   color:
-                                  (round["color"] as Color).withOpacity(0.3),
+                                  (round["color"] as Color).withValues(alpha: 0.3),
                                   blurRadius: 8,
                                   offset: const Offset(0, 4),
                                 ),
@@ -462,7 +462,7 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
+                            color: Colors.black.withValues(alpha: 0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -492,7 +492,7 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF6366F1).withOpacity(0.4),
+                            color: const Color(0xFF6366F1).withValues(alpha: 0.4),
                             blurRadius: 12,
                             offset: const Offset(0, 6),
                           ),
@@ -791,7 +791,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                 color: const Color(0xFF1E293B),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black.withValues(alpha: 0.2),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -822,7 +822,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF6366F1).withOpacity(0.2),
+                          color: const Color(0xFF6366F1).withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(color: const Color(0xFF6366F1)),
                         ),
@@ -903,10 +903,10 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                         ),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                            color: const Color(0xFF6366F1).withOpacity(0.3)),
+                            color: const Color(0xFF6366F1).withValues(alpha: 0.3)),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF6366F1).withOpacity(0.1),
+                            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
                             blurRadius: 20,
                             offset: const Offset(0, 10),
                           ),
@@ -941,7 +941,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 20, vertical: 10),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF6366F1).withOpacity(0.2),
+                              color: const Color(0xFF6366F1).withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: const Text(
@@ -963,7 +963,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                               boxShadow: [
                                 BoxShadow(
                                   color:
-                                  const Color(0xFF6366F1).withOpacity(0.4),
+                                  const Color(0xFF6366F1).withValues(alpha: 0.4),
                                   blurRadius: 30,
                                   offset: const Offset(0, 10),
                                 ),
@@ -994,7 +994,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                               height: 120,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: const Color(0xFFEF4444).withOpacity(0.2),
+                                color: const Color(0xFFEF4444).withValues(alpha: 0.2),
                               ),
                               child: const Center(
                                 child: Icon(Icons.mic,
@@ -1025,10 +1025,10 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                               width: double.infinity,
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.05),
+                                color: Colors.white.withValues(alpha: 0.05),
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
-                                    color: Colors.white.withOpacity(0.1)),
+                                    color: Colors.white.withValues(alpha: 0.1)),
                               ),
                               child: Text(
                                 _userAnswer,
@@ -1053,7 +1053,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFF10B981).withOpacity(0.4),
+                                  color: const Color(0xFF10B981).withValues(alpha: 0.4),
                                   blurRadius: 12,
                                   offset: const Offset(0, 6),
                                 ),
@@ -1094,7 +1094,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                             height: 100,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: const Color(0xFF6366F1).withOpacity(0.1),
+                              color: const Color(0xFF6366F1).withValues(alpha: 0.1),
                             ),
                             child: const Center(
                               child: CircularProgressIndicator(
@@ -1132,13 +1132,13 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                           borderRadius: BorderRadius.circular(24),
                           border: Border.all(
                             color: _getScoreColor(currentFeedback!["score"])
-                                .withOpacity(0.5),
+                                .withValues(alpha: 0.5),
                             width: 2,
                           ),
                           boxShadow: [
                             BoxShadow(
                               color: _getScoreColor(currentFeedback!["score"])
-                                  .withOpacity(0.2),
+                                  .withValues(alpha: 0.2),
                               blurRadius: 20,
                               offset: const Offset(0, 10),
                             ),
@@ -1154,7 +1154,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                                   decoration: BoxDecoration(
                                     color: _getScoreColor(
                                         currentFeedback!["score"])
-                                        .withOpacity(0.2),
+                                        .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Icon(Icons.psychology,
@@ -1182,7 +1182,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                               padding: const EdgeInsets.all(20),
                               decoration: BoxDecoration(
                                 color: _getScoreColor(currentFeedback!["score"])
-                                    .withOpacity(0.1),
+                                    .withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               child: Row(
@@ -1219,10 +1219,10 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                                 width: double.infinity,
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.04),
+                                  color: Colors.white.withValues(alpha: 0.04),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                      color: Colors.white.withOpacity(0.08)),
+                                      color: Colors.white.withValues(alpha: 0.08)),
                                 ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1277,7 +1277,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                                 boxShadow: [
                                   BoxShadow(
                                     color: const Color(0xFF6366F1)
-                                        .withOpacity(0.4),
+                                        .withValues(alpha: 0.4),
                                     blurRadius: 12,
                                     offset: const Offset(0, 6),
                                   ),

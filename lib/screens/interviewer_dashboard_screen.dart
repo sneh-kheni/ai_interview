@@ -110,7 +110,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
+                              color: Colors.white.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: const Icon(Icons.person, color: Colors.white, size: 24),
@@ -163,7 +163,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF6366F1).withOpacity(0.1),
+                        color: const Color(0xFF6366F1).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
@@ -229,7 +229,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF10B981).withOpacity(0.1),
+                        color: const Color(0xFF10B981).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
@@ -279,7 +279,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.2),
+        color: Colors.white.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -315,7 +315,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -329,7 +329,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
             children: [
               CircleAvatar(
                 radius: 25,
-                backgroundColor: const Color(0xFF6366F1).withOpacity(0.1),
+                backgroundColor: const Color(0xFF6366F1).withValues(alpha: 0.1),
                 child: Text(
                   interview['intervieweeName'].toString().substring(0, 1).toUpperCase(),
                   style: const TextStyle(
@@ -373,7 +373,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF59E0B).withOpacity(0.1),
+                    color: const Color(0xFFF59E0B).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
@@ -524,7 +524,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withOpacity(0.1),
+                  color: const Color(0xFF10B981).withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(Icons.call, color: Color(0xFF10B981)),
@@ -545,7 +545,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withOpacity(0.1),
+                  color: const Color(0xFF10B981).withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(Icons.chat, color: Color(0xFF10B981)),
@@ -597,7 +597,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF6366F1).withOpacity(0.1),
+                  color: const Color(0xFF6366F1).withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(

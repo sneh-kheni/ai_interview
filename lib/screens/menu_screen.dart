@@ -87,7 +87,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 title: Text(option),
                 onTap: () => Navigator.pop(context, option),
                 selected: option == currentValue,
-                selectedTileColor: const Color(0xFF6366F1).withOpacity(0.1),
+                selectedTileColor: const Color(0xFF6366F1).withValues(alpha: 0.1),
               );
             }).toList(),
           ),
@@ -434,7 +434,7 @@ class _MenuScreenState extends State<MenuScreen> {
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFF6366F1).withOpacity(0.1),
+            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Icon(icon, color: const Color(0xFF6366F1), size: 24),

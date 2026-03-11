@@ -135,7 +135,7 @@ class FieldSelectionScreen extends StatelessWidget {
                         height: 130,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.white.withOpacity(0.05),
+                          color: Colors.white.withValues(alpha: 0.05),
                         ),
                       ),
                     ),
@@ -246,14 +246,14 @@ class _FieldCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: field.available
-                ? field.color.withOpacity(0.25)
+                ? field.color.withValues(alpha: 0.25)
                 : const Color(0xFFE5E7EB),
             width: field.available ? 1.5 : 1,
           ),
           boxShadow: field.available
               ? [
             BoxShadow(
-              color: field.color.withOpacity(0.08),
+              color: field.color.withValues(alpha: 0.08),
               blurRadius: 12,
               offset: const Offset(0, 4),
             )
@@ -268,7 +268,7 @@ class _FieldCard extends StatelessWidget {
               height: 48,
               decoration: BoxDecoration(
                 color: field.available
-                    ? field.color.withOpacity(0.1)
+                    ? field.color.withValues(alpha: 0.1)
                     : const Color(0xFFF3F4F6),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -364,7 +364,7 @@ class _FieldCard extends StatelessWidget {
                   ? Icons.arrow_forward_ios_rounded
                   : Icons.lock_outline_rounded,
               color: field.available
-                  ? field.color.withOpacity(0.6)
+                  ? field.color.withValues(alpha: 0.6)
                   : const Color(0xFFD1D5DB),
               size: 15,
             ),

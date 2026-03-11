@@ -219,7 +219,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                           setState(() => selectedFilter = filter);
                         },
                         backgroundColor: Colors.white,
-                        selectedColor: const Color(0xFF0A66C2).withOpacity(0.1),
+                        selectedColor: const Color(0xFF0A66C2).withValues(alpha: 0.1),
                         labelStyle: TextStyle(
                           color: isSelected ? const Color(0xFF0A66C2) : const Color(0xFF666666),
                           fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
@@ -296,7 +296,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                       width: 56,
                       height: 56,
                       decoration: BoxDecoration(
-                        color: (job["logoColor"] as Color).withOpacity(0.1),
+                        color: (job["logoColor"] as Color).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Icon(
@@ -344,7 +344,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF057642).withOpacity(0.1),
+                                    color: const Color(0xFF057642).withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: Row(
@@ -371,7 +371,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF666666).withOpacity(0.1),
+                                  color: const Color(0xFF666666).withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
@@ -647,7 +647,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                             width: 64,
                             height: 64,
                             decoration: BoxDecoration(
-                              color: (job["logoColor"] as Color).withOpacity(0.1),
+                              color: (job["logoColor"] as Color).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Icon(
@@ -750,10 +750,10 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                           return Container(
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF0A66C2).withOpacity(0.1),
+                              color: const Color(0xFF0A66C2).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                color: const Color(0xFF0A66C2).withOpacity(0.3),
+                                color: const Color(0xFF0A66C2).withValues(alpha: 0.3),
                               ),
                             ),
                             child: Text(

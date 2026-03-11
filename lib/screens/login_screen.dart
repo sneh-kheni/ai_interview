@@ -179,7 +179,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   onPressed: _isLoading ? null : _handleEmailLogin,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF6366F1),
-                    disabledBackgroundColor: const Color(0xFF6366F1).withOpacity(0.6),
+                    disabledBackgroundColor: const Color(0xFF6366F1).withValues(alpha: 0.6),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
