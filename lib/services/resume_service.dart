@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter/foundation.dart';
 
 class ResumeService {
   static final String _affindaApiKey = dotenv.env['AFFINDA_API_KEY'] ?? '';
@@ -9,12 +10,12 @@ class ResumeService {
   /// Uploads a file to Affinda and extracts its raw text
   static Future<String?> extractTextFromAffinda(String filePath) async {
     if (_affindaApiKey.isEmpty || _affindaWorkspace.isEmpty) {
-      print('Affinda API credentials missing in .env');
+      debugPrint('Affinda API credentials missing in .env');
       return null;
     }
 
     try {
-      print('Uploading to Affinda...');
+      debugPrint('Uploading to Affinda...');
       final uri = Uri.parse('https://api.affinda.com/v3/documents');
       final request = http.MultipartRequest('POST', uri)
         ..headers['Authorization'] = 'Bearer $_affindaApiKey'
@@ -37,23 +38,23 @@ class ResumeService {
         
         // Fallback: Reconstruct text from parsed fields if rawText is empty or missing
         if (extractedText.isEmpty) {
-          print('Warning: rawText is empty, attempting to reconstruct from parsed data...');
+          debugPrint('Warning: rawText is empty, attempting to reconstruct from parsed data...');
           extractedText = _reconstructTextFromParsed(result);
         }
 
         if (extractedText.isEmpty) {
-          print('Error: Could not extract any text from the document.');
+          debugPrint('Error: Could not extract any text from the document.');
           return null;
         }
 
-        print('Affinda extraction successful. Extracted ${extractedText.length} characters.');
+        debugPrint('Affinda extraction successful. Extracted ${extractedText.length} characters.');
         return extractedText;
       } else {
-        print('Affinda API Error: ${response.statusCode} - $responseData');
+        debugPrint('Affinda API Error: ${response.statusCode} - $responseData');
         return null;
       }
     } catch (e) {
-      print('Error calling Affinda API: $e');
+      debugPrint('Error calling Affinda API: $e');
       return null;
     }
   }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter/foundation.dart';
 
 class AiService {
   static final String _groqApiKey = dotenv.env['GROQ_API_KEY'] ?? '';
@@ -11,7 +12,7 @@ class AiService {
       throw Exception("Groq API key not found in .env");
     }
 
-    print('Starting transcription for: $filePath');
+    debugPrint('Starting transcription for: $filePath');
     final uri = Uri.parse('https://api.groq.com/openai/v1/audio/transcriptions');
     final request = http.MultipartRequest('POST', uri)
       ..headers['Authorization'] = 'Bearer $_groqApiKey'
@@ -26,14 +27,14 @@ class AiService {
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> result = jsonDecode(responseData);
-        print('Transcription successful');
+        debugPrint('Transcription successful');
         return result['text'] ?? '';
       } else {
-        print('Transcription error: ${response.statusCode} - $responseData');
+        debugPrint('Transcription error: ${response.statusCode} - $responseData');
         throw Exception('Transcription failed: $responseData');
       }
     } catch (e) {
-      print('Network error during transcription: $e');
+      debugPrint('Network error during transcription: $e');
       throw Exception('Network error: $e');
     }
   }
@@ -86,11 +87,11 @@ Keep your response concise, encouraging, and formatted with bullet points.
         final data = jsonDecode(response.body);
         return data['choices'][0]['message']['content'];
       } else {
-        print('Groq API Error: ${response.statusCode} - ${response.body}');
+        debugPrint('Groq API Error: ${response.statusCode} - ${response.body}');
         throw Exception('Failed to generate feedback');
       }
     } catch (e) {
-      print('Network error during feedback generation: $e');
+      debugPrint('Network error during feedback generation: $e');
       throw Exception('Network error: $e');
     }
   }
@@ -98,7 +99,7 @@ Keep your response concise, encouraging, and formatted with bullet points.
   /// Parses raw resume text into JSON
   static Future<Map<String, dynamic>?> parseResumeWithLLM(String rawText) async {
     if (_groqApiKey.isEmpty) {
-      print('Groq API key missing for parsing.');
+      debugPrint('Groq API key missing for parsing.');
       return null;
     }
 
@@ -135,7 +136,7 @@ $rawText
 """;
 
     try {
-      print('Calling Groq to parse resume text (length: ${rawText.length})...');
+      debugPrint('Calling Groq to parse resume text (length: ${rawText.length})...');
       final response = await http.post(
         Uri.parse('https://api.groq.com/openai/v1/chat/completions'),
         headers: {
@@ -160,11 +161,11 @@ $rawText
         
         return jsonDecode(content);
       } else {
-        print('Groq Parsing Error: ${response.statusCode}');
+        debugPrint('Groq Parsing Error: ${response.statusCode}');
         return null;
       }
     } catch (e) {
-      print('Error parsing with LLM: $e');
+      debugPrint('Error parsing with LLM: $e');
       return null;
     }
   }

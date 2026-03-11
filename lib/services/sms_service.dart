@@ -1,5 +1,6 @@
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 
 class SmsService {
   // Using MSG91 as an example - you can replace with your preferred SMS gateway
@@ -57,14 +58,14 @@ Login to your dashboard for more details.
       );
 
       if (response.statusCode == 200) {
-        print('SMS sent successfully to interviewer: $interviewerPhone');
+        debugPrint('SMS sent successfully to interviewer: $interviewerPhone');
         return true;
       } else {
-        print('Failed to send SMS: ${response.statusCode} - ${response.body}');
+        debugPrint('Failed to send SMS: ${response.statusCode} - ${response.body}');
         return false;
       }
     } catch (e) {
-      print('Error sending SMS to interviewer: $e');
+      debugPrint('Error sending SMS to interviewer: $e');
       return false;
     }
   }
@@ -119,14 +120,14 @@ Join 5 minutes early. Good luck!
       );
 
       if (response.statusCode == 200) {
-        print('SMS sent successfully to interviewee: $intervieweePhone');
+        debugPrint('SMS sent successfully to interviewee: $intervieweePhone');
         return true;
       } else {
-        print('Failed to send SMS: ${response.statusCode}');
+        debugPrint('Failed to send SMS: ${response.statusCode}');
         return false;
       }
     } catch (e) {
-      print('Error sending SMS to interviewee: $e');
+      debugPrint('Error sending SMS to interviewee: $e');
       return false;
     }
   }
@@ -156,7 +157,7 @@ Join 5 minutes early. Good luck!
 
       return response.statusCode == 201;
     } catch (e) {
-      print('Error sending via Twilio: $e');
+      debugPrint('Error sending via Twilio: $e');
       return false;
     }
   }
@@ -170,7 +171,7 @@ Join 5 minutes early. Good luck!
   }) async {
     // TODO: Implement FCM notification
     // This would send a push notification to the user's device
-    print('Push notification sent to user: $userId');
+    debugPrint('Push notification sent to user: $userId');
     return true;
   }
 }
