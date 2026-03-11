@@ -1,36 +1,38 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import '../models/labeled_option.dart';
+import '../models/feedback_item.dart';
 
 /// Job roles available for AI practice interviews.
-const List<Map<String, dynamic>> practiceJobRoles = [
-  {"title": "Software Engineer", "icon": Icons.code, "color": AppColors.primary},
-  {"title": "Flutter Developer", "icon": Icons.flutter_dash, "color": Color(0xFF02569B)},
-  {"title": "Data Scientist", "icon": Icons.analytics, "color": AppColors.success},
-  {"title": "Product Manager", "icon": Icons.business_center, "color": AppColors.warning},
-  {"title": "UX Designer", "icon": Icons.design_services, "color": AppColors.accentPink},
-  {"title": "Frontend Developer", "icon": Icons.web, "color": AppColors.secondary},
-  {"title": "Backend Developer", "icon": Icons.storage, "color": AppColors.info},
-  {"title": "DevOps Engineer", "icon": Icons.settings_applications, "color": Color(0xFF14B8A6)},
-  {"title": "QA Tester", "icon": Icons.bug_report, "color": AppColors.error},
-  {"title": "Business Analyst", "icon": Icons.assessment, "color": Color(0xFF06B6D4)},
-  {"title": "Marketing Specialist", "icon": Icons.campaign, "color": Color(0xFFF97316)},
-  {"title": "Project Manager", "icon": Icons.folder_special, "color": Color(0xFFA855F7)},
-  {"title": "System Administrator", "icon": Icons.admin_panel_settings, "color": Color(0xFF64748B)},
-  {"title": "Cybersecurity Analyst", "icon": Icons.security, "color": Color(0xFF991B1B)},
-  {"title": "Mobile Architect", "icon": Icons.architecture, "color": Color(0xFF0891B2)},
-  {"title": "AI Engineer", "icon": Icons.psychology, "color": Color(0xFF7C3AED)},
-  {"title": "Cloud Architect", "icon": Icons.cloud, "color": Color(0xFF0EA5E9)},
-  {"title": "Database Admin", "icon": Icons.dns, "color": AppColors.accentGreenEnd},
-  {"title": "Network Engineer", "icon": Icons.lan, "color": Color(0xFF2563EB)},
-  {"title": "Fullstack Developer", "icon": Icons.layers, "color": AppColors.secondary},
+const List<LabeledOption> practiceJobRoles = [
+  LabeledOption(title: "Software Engineer", icon: Icons.code, color: AppColors.primary),
+  LabeledOption(title: "Flutter Developer", icon: Icons.flutter_dash, color: Color(0xFF02569B)),
+  LabeledOption(title: "Data Scientist", icon: Icons.analytics, color: AppColors.success),
+  LabeledOption(title: "Product Manager", icon: Icons.business_center, color: AppColors.warning),
+  LabeledOption(title: "UX Designer", icon: Icons.design_services, color: AppColors.accentPink),
+  LabeledOption(title: "Frontend Developer", icon: Icons.web, color: AppColors.secondary),
+  LabeledOption(title: "Backend Developer", icon: Icons.storage, color: AppColors.info),
+  LabeledOption(title: "DevOps Engineer", icon: Icons.settings_applications, color: Color(0xFF14B8A6)),
+  LabeledOption(title: "QA Tester", icon: Icons.bug_report, color: AppColors.error),
+  LabeledOption(title: "Business Analyst", icon: Icons.assessment, color: Color(0xFF06B6D4)),
+  LabeledOption(title: "Marketing Specialist", icon: Icons.campaign, color: Color(0xFFF97316)),
+  LabeledOption(title: "Project Manager", icon: Icons.folder_special, color: Color(0xFFA855F7)),
+  LabeledOption(title: "System Administrator", icon: Icons.admin_panel_settings, color: Color(0xFF64748B)),
+  LabeledOption(title: "Cybersecurity Analyst", icon: Icons.security, color: Color(0xFF991B1B)),
+  LabeledOption(title: "Mobile Architect", icon: Icons.architecture, color: Color(0xFF0891B2)),
+  LabeledOption(title: "AI Engineer", icon: Icons.psychology, color: Color(0xFF7C3AED)),
+  LabeledOption(title: "Cloud Architect", icon: Icons.cloud, color: Color(0xFF0EA5E9)),
+  LabeledOption(title: "Database Admin", icon: Icons.dns, color: AppColors.accentGreenEnd),
+  LabeledOption(title: "Network Engineer", icon: Icons.lan, color: Color(0xFF2563EB)),
+  LabeledOption(title: "Fullstack Developer", icon: Icons.layers, color: AppColors.secondary),
 ];
 
 /// Interview round types.
-const List<Map<String, dynamic>> practiceRounds = [
-  {"title": "Technical", "icon": Icons.terminal, "color": AppColors.primary},
-  {"title": "HR", "icon": Icons.people, "color": AppColors.success},
-  {"title": "Product", "icon": Icons.inventory, "color": AppColors.warning},
-  {"title": "System Design", "icon": Icons.account_tree, "color": AppColors.accentPink},
+const List<LabeledOption> practiceRounds = [
+  LabeledOption(title: "Technical", icon: Icons.terminal, color: AppColors.primary),
+  LabeledOption(title: "HR", icon: Icons.people, color: AppColors.success),
+  LabeledOption(title: "Product", icon: Icons.inventory, color: AppColors.warning),
+  LabeledOption(title: "System Design", icon: Icons.account_tree, color: AppColors.accentPink),
 ];
 
 /// Question bank organised by [jobTitle][roundTitle].
@@ -150,15 +152,15 @@ const Map<String, Map<String, List<String>>> practiceQuestionBank = {
 };
 
 /// Fallback feedback used when AI service is unavailable.
-const List<Map<String, dynamic>> fallbackFeedback = [
-  {"text": "Excellent! You used strong technical terminology and hit the key points.", "score": 95, "emoji": "🎯"},
-  {"text": "Good structure. Try to provide a specific real-world example next time.", "score": 85, "emoji": "👍"},
-  {"text": "A bit brief. Try using the STAR method (Situation, Task, Action, Result).", "score": 75, "emoji": "📝"},
-  {"text": "Very clear communication. Your confidence level is perfect for this role.", "score": 90, "emoji": "💪"},
-  {"text": "You missed the core concept slightly. Review the documentation on this topic.", "score": 65, "emoji": "📚"},
-  {"text": "Great pace! You didn't rush and explained the 'why' behind your answer.", "score": 88, "emoji": "⭐"},
-  {"text": "Solid effort. Try to avoid filler words like 'um' and 'ah'.", "score": 78, "emoji": "💡"},
-  {"text": "Impressive depth. You clearly have hands-on experience with this.", "score": 92, "emoji": "🚀"},
-  {"text": "That answer was okay, but try to relate it more to the business context.", "score": 70, "emoji": "🎓"},
-  {"text": "Brilliant. This is exactly what a senior interviewer is looking for.", "score": 98, "emoji": "🏆"},
+const List<FeedbackItem> fallbackFeedback = [
+  FeedbackItem(text: "Excellent! You used strong technical terminology and hit the key points.", score: 95, emoji: "🎯"),
+  FeedbackItem(text: "Good structure. Try to provide a specific real-world example next time.", score: 85, emoji: "👍"),
+  FeedbackItem(text: "A bit brief. Try using the STAR method (Situation, Task, Action, Result).", score: 75, emoji: "📝"),
+  FeedbackItem(text: "Very clear communication. Your confidence level is perfect for this role.", score: 90, emoji: "💪"),
+  FeedbackItem(text: "You missed the core concept slightly. Review the documentation on this topic.", score: 65, emoji: "📚"),
+  FeedbackItem(text: "Great pace! You didn't rush and explained the 'why' behind your answer.", score: 88, emoji: "⭐"),
+  FeedbackItem(text: "Solid effort. Try to avoid filler words like 'um' and 'ah'.", score: 78, emoji: "💡"),
+  FeedbackItem(text: "Impressive depth. You clearly have hands-on experience with this.", score: 92, emoji: "🚀"),
+  FeedbackItem(text: "That answer was okay, but try to relate it more to the business context.", score: 70, emoji: "🎓"),
+  FeedbackItem(text: "Brilliant. This is exactly what a senior interviewer is looking for.", score: 98, emoji: "🏆"),
 ];
