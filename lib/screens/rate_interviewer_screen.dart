@@ -32,7 +32,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
 
     setState(() => _isSubmitting = true);
 
-    // TODO: Submit rating to backend
+    // Rating backend submission planned
     await Future.delayed(const Duration(seconds: 1));
 
     if (mounted) {

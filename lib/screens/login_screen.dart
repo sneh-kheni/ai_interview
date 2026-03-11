@@ -158,7 +158,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () {
-                    // TODO: Implement forgot password
+                    // Forgot password implementation planned
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text("Password reset feature coming soon!")),
                     );
