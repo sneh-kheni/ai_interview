@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'dashboard.dart';
 import 'signup_screen.dart';
-import 'profile_setup_screen.dart';
+import '../services/auth_service.dart';
+import '../services/database_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -19,37 +17,28 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isLoading = false;
   bool _obscurePassword = true;
 
+  final _authService = AuthService();
+  final _dbService = DatabaseService();
+
   Future<void> _handleGoogleSignIn() async {
     setState(() => _isLoading = true);
-    final GoogleSignIn googleSignIn = GoogleSignIn();
 
     try {
-      await googleSignIn.signOut();
-      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      final userCredential = await _authService.signInWithGoogle();
 
-      if (googleUser == null) {
+      if (userCredential == null) {
+        // User cancelled sign in
         setState(() => _isLoading = false);
         return;
       }
 
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
-      final AuthCredential credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
-      );
-
-      final UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
-
       // Check if user profile exists in Firestore
-      final userDoc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(userCredential.user!.uid)
-          .get();
+      final userExists = await _dbService.doesUserExist(userCredential.user!.uid);
 
-      if (!userDoc.exists) {
+      if (!userExists) {
         // New user - show error and redirect to signup
-        await userCredential.user!.delete();
-        await googleSignIn.signOut();
+        await _authService.deleteUser();
+        await _authService.signOut();
 
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -88,7 +77,7 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _isLoading = true);
 
     try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
+      await _authService.signInWithEmailAndPassword(
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
       );

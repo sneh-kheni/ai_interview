@@ -1,7 +1,7 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:http/http.dart' as http;
+import '../services/ai_service.dart';
+import '../services/resume_service.dart';
 
 class ResumeAnalyzerScreen extends StatefulWidget {
   const ResumeAnalyzerScreen({super.key});
@@ -11,11 +11,7 @@ class ResumeAnalyzerScreen extends StatefulWidget {
 }
 
 class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
-  // ── API Keys ───────────────────────────────────────────────────────────────
-  final String _groqApiKey  = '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';
-  final String _affindaKey  = 'aff_fce566f460b5b981c64e857b4b2b7d3d60507bd9';
-  final String _workspaceId = 'GTxfcZEL';
-  // ──────────────────────────────────────────────────────────────────────────
+  // ── API Keys handled in Services ───────────────────────────────────────────
 
   bool _isAnalyzing = false;
   String _statusMessage = "";
@@ -56,14 +52,45 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
 
     try {
       // STEP 1: Affinda reads PDF/DOCX → returns rawText ────────────────────
-      final String rawText = await _extractTextWithAffinda(
-        result.files.single.path!,
-        result.files.single.name,
-      );
+      final String? rawText = await ResumeService.extractTextFromAffinda(result.files.single.path!);
+      
+      if (rawText == null || rawText.isEmpty) {
+        throw Exception("Failed to extract text from document.");
+      }
 
       // STEP 2: Groq Llama-3 parses rawText → structured JSON ───────────────
       setState(() => _statusMessage = "AI analyzing resume...");
-      await _analyzeWithGroq(rawText);
+      final parsedData = await AiService.parseResumeWithLLM(rawText);
+
+      if (parsedData == null) {
+        throw Exception("Failed to parse resume data.");
+      }
+
+      String safeStr(dynamic v) =>
+          (v == null || v.toString().trim().isEmpty) ? "Not Found" : v.toString();
+
+      List<String> safeList(dynamic v) {
+        if (v == null) return [];
+        if (v is List) {
+          return v.map((e) => e.toString()).where((e) => e.isNotEmpty).toList();
+        }
+        return [];
+      }
+
+      if (mounted) {
+        setState(() {
+          name              = safeStr(parsedData['name']);
+          email             = safeStr(parsedData['email']);
+          phone             = safeStr(parsedData['phone']);
+          summary           = safeStr(parsedData['summary']);
+          skillsList        = safeList(parsedData['skills']);
+          experienceList    = safeList(parsedData['experience']?.map((e) => "${e['title']} at ${e['company']} (${e['duration']})\n${e['description']}").toList());
+          educationList     = safeList(parsedData['education']?.map((e) => "${e['degree']}, ${e['institution']} (${e['year']})").toList());
+          _isAnalyzing      = false;
+          _parsedDataAvailable = true;
+          _statusMessage    = "";
+        });
+      }
 
     } catch (e) {
       debugPrint("ResumeAnalyzer error: $e");
@@ -75,210 +102,7 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
     }
   }
 
-  // ── STEP 1: Upload to Affinda, return rawText ──────────────────────────────
-  Future<String> _extractTextWithAffinda(
-      String filePath, String fileName) async {
-    setState(() => _statusMessage = "Reading file contents...");
 
-    var request = http.MultipartRequest(
-      'POST',
-      Uri.parse('https://api.affinda.com/v3/documents'),
-    );
-
-    request.headers.addAll({
-      'Authorization': 'Bearer $_affindaKey',
-      'Accept': 'application/json',
-    });
-
-    request.fields['workspace'] = _workspaceId;
-    request.fields['wait'] = 'true';
-
-    request.files.add(await http.MultipartFile.fromPath(
-      'file',
-      filePath,
-      filename: fileName,
-    ));
-
-    final response = await request.send();
-    final body = await response.stream.bytesToString();
-
-    if (response.statusCode != 200 && response.statusCode != 201) {
-      throw Exception("Affinda HTTP ${response.statusCode}: $body");
-    }
-
-    final decoded = json.decode(body);
-
-    // doc = top-level response object
-    // data = the inner 'data' block confirmed present by debug
-    final doc  = decoded is List ? decoded[0] : decoded as Map<String, dynamic>;
-    final data = (doc['data'] as Map<String, dynamic>?) ?? doc;
-
-    // Priority 1: rawText — confirmed present in your Affinda account ─────
-    String rawText = data['rawText']?.toString() ?? "";
-
-    // Priority 2: meta.pages (for accounts that populate this) ────────────
-    if (rawText.trim().isEmpty) {
-      try {
-        final pages = doc['meta']?['pages'] as List?;
-        if (pages != null && pages.isNotEmpty) {
-          rawText = pages
-              .map((p) => p['text']?.toString() ?? '')
-              .join('\n');
-        }
-      } catch (_) {}
-    }
-
-    // Priority 3: reconstruct from structured fields ───────────────────────
-    if (rawText.trim().isEmpty) {
-      rawText = _reconstructFromAffindaData(data);
-    }
-
-    if (rawText.trim().isEmpty) {
-      throw Exception("Could not extract text from file. Try a different file.");
-    }
-
-    return rawText;
-  }
-
-  // ── Reconstruct readable text from Affinda structured fields ──────────────
-  String _reconstructFromAffindaData(Map<String, dynamic> d) {
-    final buffer = StringBuffer();
-
-    final cName = d['candidateName'];
-    if (cName is Map) {
-      buffer.writeln(
-          '${cName['firstName'] ?? ''} ${cName['familyName'] ?? ''}'.trim());
-    }
-
-    final emailData = d['email'];
-    if (emailData is List && emailData.isNotEmpty) {
-      buffer.writeln('Email: ${emailData[0]}');
-    } else if (emailData is String) {
-      buffer.writeln('Email: $emailData');
-    }
-
-    final phoneData = d['phoneNumber'];
-    if (phoneData is List && phoneData.isNotEmpty) {
-      final p = phoneData[0];
-      buffer.writeln(
-          'Phone: ${p is Map ? (p['formattedNumber'] ?? p['rawText'] ?? '') : p}');
-    }
-
-    final sum = d['summary'] ?? d['objective'];
-    if (sum != null) buffer.writeln('\nSummary:\n$sum');
-
-    final work = d['workExperience'] ?? d['experience'];
-    if (work is List) {
-      buffer.writeln('\nWork Experience:');
-      for (var w in work) {
-        if (w is Map) {
-          buffer.writeln(
-              '${w['jobTitle'] ?? ''} at ${w['organization'] ?? ''} '
-                  '(${w['dates']?['startDate'] ?? ''} - '
-                  '${w['dates']?['endDate'] ?? 'Present'})');
-          if (w['jobDescription'] != null) buffer.writeln(w['jobDescription']);
-        }
-      }
-    }
-
-    final edu = d['education'];
-    if (edu is List) {
-      buffer.writeln('\nEducation:');
-      for (var e in edu) {
-        if (e is Map) {
-          buffer.writeln(
-              '${e['accreditation']?['education'] ?? e['degree'] ?? ''} '
-                  'at ${e['organization'] ?? ''} '
-                  '(${e['dates']?['completionDate'] ?? ''})');
-        }
-      }
-    }
-
-    final skills = d['skill'];
-    if (skills is List) {
-      buffer.writeln('\nSkills:');
-      for (var s in skills) {
-        if (s is Map) buffer.writeln(s['name'] ?? '');
-        if (s is String) buffer.writeln(s);
-      }
-    }
-
-    return buffer.toString();
-  }
-
-  // ── STEP 2: Groq Llama-3 → structured JSON ────────────────────────────────
-  Future<void> _analyzeWithGroq(String resumeText) async {
-    final response = await http.post(
-      Uri.parse('https://api.groq.com/openai/v1/chat/completions'),
-      headers: {
-        'Authorization': 'Bearer $_groqApiKey',
-        'Content-Type': 'application/json',
-      },
-      body: jsonEncode({
-        "model": "llama-3.3-70b-versatile",
-        "messages": [
-          {
-            "role": "system",
-            "content":
-            "You are an expert resume parser. Extract structured information "
-                "from the resume text. Return ONLY valid JSON with exactly these keys:\n"
-                "- name (string): full name\n"
-                "- email (string): email address\n"
-                "- phone (string): phone number\n"
-                "- summary (string): professional summary or objective, 2-4 sentences\n"
-                "- skills (array of strings): all technical and soft skills\n"
-                "- experience (array of strings): each job as one string — "
-                "'Job Title at Company (Start - End)'\n"
-                "- education (array of strings): each degree as one string — "
-                "'Degree, Institution (Year)'\n"
-                "If a field is not found use empty string or empty array. "
-                "No explanation outside the JSON.",
-          },
-          {
-            "role": "user",
-            "content": "Parse this resume:\n\n$resumeText",
-          }
-        ],
-        "response_format": {"type": "json_object"},
-        "max_tokens": 2000,
-      }),
-    );
-
-    if (response.statusCode != 200) {
-      throw Exception(
-          "Groq API error ${response.statusCode}: ${response.body}");
-    }
-
-    final chatData = jsonDecode(response.body);
-    final Map<String, dynamic> parsed =
-    jsonDecode(chatData['choices'][0]['message']['content']);
-
-    String safeStr(dynamic v) =>
-        (v == null || v.toString().trim().isEmpty) ? "Not Found" : v.toString();
-
-    List<String> safeList(dynamic v) {
-      if (v == null) return [];
-      if (v is List) {
-        return v.map((e) => e.toString()).where((e) => e.isNotEmpty).toList();
-      }
-      return [];
-    }
-
-    if (mounted) {
-      setState(() {
-        name              = safeStr(parsed['name']);
-        email             = safeStr(parsed['email']);
-        phone             = safeStr(parsed['phone']);
-        summary           = safeStr(parsed['summary']);
-        skillsList        = safeList(parsed['skills']);
-        experienceList    = safeList(parsed['experience']);
-        educationList     = safeList(parsed['education']);
-        _isAnalyzing      = false;
-        _parsedDataAvailable = true;
-        _statusMessage    = "";
-      });
-    }
-  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // BUILD

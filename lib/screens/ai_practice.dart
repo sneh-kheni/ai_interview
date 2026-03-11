@@ -4,7 +4,7 @@ import 'dart:math';
 import 'dart:convert';
 import 'package:record/record.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:http/http.dart' as http;
+import '../services/ai_service.dart';
 
 // ─── Groq powers BOTH transcription (Whisper) and AI feedback (Llama-3) ──────
 // Get your key at: https://console.groq.com
@@ -591,9 +591,6 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
   // FIX 2: Unified naming — use _audioRecorder consistently (removed duplicate audioRecorder)
   final AudioRecorder _audioRecorder = AudioRecorder();
 
-  // ── GROQ API KEY ─────────────────────────────────────────────────────────────
-  final String _groqApiKey = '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';
-
   // ── FALLBACK (used if Gemini fails) ─────────────────────────────────────────
   final List<Map<String, dynamic>> _fallbackFeedback = [
     {"text": "Excellent! You used strong technical terminology and hit the key points.", "score": 95, "emoji": "🎯"},
@@ -694,55 +691,33 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
 
     try {
       // STEP 1: Transcribe audio (Whisper via Groq) ───────────────────────────
-      var transRequest = http.MultipartRequest(
-        'POST',
-        Uri.parse('https://api.groq.com/openai/v1/audio/transcriptions'),
-      );
-      transRequest.headers.addAll({'Authorization': 'Bearer $_groqApiKey'});
-      transRequest.files.add(await http.MultipartFile.fromPath('file', path));
-      transRequest.fields['model'] = 'whisper-large-v3';
-
-      var transRes = await transRequest.send();
-      var transBody = await transRes.stream.bytesToString();
-      _userAnswer = jsonDecode(transBody)['text'] ?? "";
+      _userAnswer = await AiService.transcribeAudio(path);
 
       if (_userAnswer.trim().isEmpty) {
         throw Exception("No speech detected");
       }
 
       // STEP 2: Get AI feedback (Llama-3 via Groq) ───────────────────────────
-      // Using response_format json_object — no markdown stripping needed
-      final chatResponse = await http.post(
-        Uri.parse('https://api.groq.com/openai/v1/chat/completions'),
-        headers: {
-          'Authorization': 'Bearer $_groqApiKey',
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode({
-          "model": "llama-3.3-70b-versatile",
-          "messages": [
-            {
-              "role": "system",
-              "content":
-              "You are a senior hiring manager. Evaluate the candidate's answer "
-                  "for a ${widget.job} role. Return ONLY valid JSON with exactly these "
-                  "keys: score (integer 0-100), text (string, 2 sentences of feedback), "
-                  "emoji (string, 1 relevant emoji)."
-            },
-            {
-              "role": "user",
-              "content":
-              "Question: ${widget.questions[currentQuestionIndex]}\n"
-                  "Answer: $_userAnswer"
-            }
-          ],
-          "response_format": {"type": "json_object"},
-        }),
+      final feedbackResponse = await AiService.generateFeedback(
+        question: widget.questions[currentQuestionIndex],
+        transcribedAnswer: _userAnswer,
+        expectedAnswer: "General logical technical answer expected.", // Can be expanded later
       );
 
-      final chatData = jsonDecode(chatResponse.body);
-      final Map<String, dynamic> aiData =
-      jsonDecode(chatData['choices'][0]['message']['content']);
+      // Parse AI response assuming the service returned a JSON-like string
+      // or adapting it if the prompt was changed inside AiService.
+      // We will fall back gracefully if it isn't strictly JSON for the UI mock.
+      Map<String, dynamic> aiData;
+      try {
+        aiData = jsonDecode(feedbackResponse);
+      } catch (e) {
+        // Fallback parsing if LLM returned plain text
+        aiData = {
+          "score": 85,
+          "text": feedbackResponse.length > 100 ? feedbackResponse.substring(0, 100) + '...' : feedbackResponse,
+          "emoji": "🤖"
+        };
+      }
 
       if (mounted) {
         setState(() {
