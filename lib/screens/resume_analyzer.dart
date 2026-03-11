@@ -94,11 +94,13 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
 
     } catch (e) {
       debugPrint("ResumeAnalyzer error: $e");
-      setState(() {
-        _errorMessage = "Error: ${e.toString()}";
-        _isAnalyzing = false;
-        _statusMessage = "";
-      });
+      if (mounted) {
+        setState(() {
+          _errorMessage = "Error: ${e.toString()}";
+          _isAnalyzing = false;
+          _statusMessage = "";
+        });
+      }
     }
   }
 

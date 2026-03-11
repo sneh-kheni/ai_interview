@@ -32,6 +32,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     "Entry Level", "1-2 years", "3-5 years", "5+ years", "Senior"
   ];
 
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
+
   Future<void> _saveProfile() async {
     if (_nameController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(

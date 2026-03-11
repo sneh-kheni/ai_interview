@@ -15,6 +15,14 @@ class _SignupScreenState extends State<SignupScreen> {
   final _nameController = TextEditingController();
   bool _isLoading = false;
 
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    _nameController.dispose();
+    super.dispose();
+  }
+
   // IMPORTANT: We removed manual navigation here.
   // The AuthWrapper in main.dart handles redirecting to ProfileSetup automatically.
 

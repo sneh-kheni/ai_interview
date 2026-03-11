@@ -666,10 +666,12 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
       // FIX 3: Use _audioRecorder (consistent naming)
       await _audioRecorder.start(const RecordConfig(), path: filePath);
 
-      setState(() {
-        timerSeconds = 0;
-        isListening = true;
-      });
+      if (mounted) {
+        setState(() {
+          timerSeconds = 0;
+          isListening = true;
+        });
+      }
 
       _pulseController.repeat(reverse: true);
     } catch (e) {
