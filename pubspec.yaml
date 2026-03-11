@@ -45,5 +45,5 @@ flutter_launcher_icons:
 flutter:
   uses-material-design: true
   assets:
-    - assets/data/
     - .env
+    - assets/app_logo.jpeg
