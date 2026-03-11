@@ -1,13 +1,13 @@
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class SmsService {
-  // Using MSG91 as an example - you can replace with your preferred SMS gateway
-  // For production, store these in environment variables or secure config
-  static const String _apiKey = "YOUR_MSG91_API_KEY"; // Replace with your API key
-  static const String _senderId = "AIINTR"; // Your sender ID
-  static const String _templateId = "YOUR_TEMPLATE_ID"; // Your template ID
+  // Load from .env file — never hardcode API keys in source
+  static String get _apiKey => dotenv.env['MSG91_API_KEY'] ?? '';
+  static String get _senderId => dotenv.env['MSG91_SENDER_ID'] ?? 'AIINTR';
+  static String get _templateId => dotenv.env['MSG91_TEMPLATE_ID'] ?? '';
 
   /// Send SMS to interviewer when a booking is made
   static Future<bool> sendInterviewerNotification({

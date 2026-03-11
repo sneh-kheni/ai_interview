@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -90,7 +91,7 @@ class _SignupScreenState extends State<SignupScreen> {
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
-        foregroundColor: const Color(0xFF1F2937),
+        foregroundColor: AppColors.textPrimary,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
@@ -99,7 +100,7 @@ class _SignupScreenState extends State<SignupScreen> {
           children: [
             const Text(
               "Create Account",
-              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF1F2937)),
+              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
             ),
             const SizedBox(height: 10),
             const Text(
@@ -123,7 +124,7 @@ class _SignupScreenState extends State<SignupScreen> {
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _handleSignup,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF6366F1),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   elevation: 0,
                 ),
@@ -141,14 +142,14 @@ class _SignupScreenState extends State<SignupScreen> {
               height: 56,
               child: OutlinedButton.icon(
                 onPressed: _isLoading ? null : _handleGoogleSignup,
-                icon: const Icon(Icons.login, color: Color(0xFF6366F1)),
+                icon: const Icon(Icons.login, color: AppColors.primary),
                 label: const Text(
                   "Sign up with Google",
-                  style: TextStyle(color: Color(0xFF6366F1), fontWeight: FontWeight.bold, fontSize: 16),
+                  style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 16),
                 ),
                 style: OutlinedButton.styleFrom(
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  side: const BorderSide(color: Color(0xFF6366F1), width: 1.5),
+                  side: const BorderSide(color: AppColors.primary, width: 1.5),
                 ),
               ),
             ),
@@ -166,7 +167,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       TextSpan(text: "Already have an account? "),
                       TextSpan(
                         text: "Log In",
-                        style: TextStyle(color: Color(0xFF6366F1), fontWeight: FontWeight.bold),
+                        style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),
@@ -182,7 +183,7 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget _buildField(TextEditingController controller, String hint, IconData icon, {bool isPass = false, TextInputType type = TextInputType.text}) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F7FA),
+        color: AppColors.background,
         borderRadius: BorderRadius.circular(16),
       ),
       child: TextField(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'package:file_picker/file_picker.dart';
 import '../services/ai_service.dart';
 import '../services/resume_service.dart';
@@ -113,7 +114,7 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FE),
+      backgroundColor: AppColors.surfaceVariant,
       appBar: AppBar(
         title: const Text(
           "Resume Analyzer",
@@ -156,13 +157,13 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+              color: AppColors.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.file_copy_rounded,
               size: 48,
-              color: Color(0xFF6366F1),
+              color: AppColors.primary,
             ),
           ),
           const SizedBox(height: 16),
@@ -196,7 +197,7 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
                 ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF6366F1),
+                backgroundColor: AppColors.primary,
                 disabledBackgroundColor: Colors.grey.shade300,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -214,12 +215,12 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
       padding: const EdgeInsets.all(32),
       child: Column(
         children: [
-          const CircularProgressIndicator(color: Color(0xFF6366F1)),
+          const CircularProgressIndicator(color: AppColors.primary),
           const SizedBox(height: 16),
           Text(
             _statusMessage,
             style: const TextStyle(
-              color: Color(0xFF6366F1),
+              color: AppColors.primary,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -264,7 +265,7 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
 
         const Row(
           children: [
-            Icon(Icons.check_circle, color: Color(0xFF10B981), size: 28),
+            Icon(Icons.check_circle, color: AppColors.success, size: 28),
             SizedBox(width: 10),
             Text(
               "Analysis Complete",
@@ -314,12 +315,12 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
                 (s) => Chip(
               label: Text(s),
               backgroundColor:
-              const Color(0xFF6366F1).withValues(alpha: 0.1),
+              AppColors.primary.withValues(alpha: 0.1),
               side: BorderSide.none,
               labelStyle: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF6366F1),
+                color: AppColors.primary,
               ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -337,14 +338,14 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
   Widget _sectionHeader(IconData icon, String title) {
     return Row(
       children: [
-        Icon(icon, color: const Color(0xFF6366F1), size: 22),
+        Icon(icon, color: AppColors.primary, size: 22),
         const SizedBox(width: 8),
         Text(
           title,
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF1F2937),
+            color: AppColors.textPrimary,
           ),
         ),
       ],
@@ -368,7 +369,7 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: const Color(0xFF6366F1), size: 20),
+          Icon(icon, color: AppColors.primary, size: 20),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -413,7 +414,7 @@ class _ResumeAnalyzerScreenState extends State<ResumeAnalyzerScreen> {
               width: 6,
               height: 6,
               decoration: const BoxDecoration(
-                color: Color(0xFF6366F1),
+                color: AppColors.primary,
                 shape: BoxShape.circle,
               ),
             ),

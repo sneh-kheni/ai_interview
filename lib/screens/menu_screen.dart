@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -87,7 +88,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 title: Text(option),
                 onTap: () => Navigator.pop(context, option),
                 selected: option == currentValue,
-                selectedTileColor: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                selectedTileColor: AppColors.primary.withValues(alpha: 0.1),
               );
             }).toList(),
           ),
@@ -116,7 +117,7 @@ class _MenuScreenState extends State<MenuScreen> {
             ElevatedButton(
               onPressed: () => Navigator.pop(context, controller.text),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF6366F1),
+                backgroundColor: AppColors.primary,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               child: const Text("Save", style: TextStyle(color: Colors.white)),
@@ -200,7 +201,7 @@ class _MenuScreenState extends State<MenuScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text(
           "Profile Settings",
@@ -209,7 +210,7 @@ class _MenuScreenState extends State<MenuScreen> {
         centerTitle: true,
         elevation: 0,
         backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1F2937),
+        foregroundColor: AppColors.textPrimary,
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -227,7 +228,7 @@ class _MenuScreenState extends State<MenuScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                        colors: [AppColors.primary, AppColors.secondary],
                       ),
                     ),
                     child: const CircleAvatar(
@@ -236,7 +237,7 @@ class _MenuScreenState extends State<MenuScreen> {
                       child: Icon(
                         Icons.person,
                         size: 40,
-                        color: Color(0xFF6366F1),
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
@@ -250,7 +251,7 @@ class _MenuScreenState extends State<MenuScreen> {
                           style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF1F2937),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -434,17 +435,17 @@ class _MenuScreenState extends State<MenuScreen> {
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+            color: AppColors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, color: const Color(0xFF6366F1), size: 24),
+          child: Icon(icon, color: AppColors.primary, size: 24),
         ),
         title: Text(
           title,
           style: const TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 15,
-            color: Color(0xFF1F2937),
+            color: AppColors.textPrimary,
           ),
         ),
         subtitle: Text(
@@ -456,7 +457,7 @@ class _MenuScreenState extends State<MenuScreen> {
         ),
         trailing: Icon(
           Icons.edit_outlined,
-          color: const Color(0xFF6366F1),
+          color: AppColors.primary,
           size: 20,
         ),
         onTap: onTap,
@@ -492,7 +493,7 @@ class _MenuScreenState extends State<MenuScreen> {
           style: const TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 15,
-            color: Color(0xFF1F2937),
+            color: AppColors.textPrimary,
           ),
         ),
         subtitle: Text(

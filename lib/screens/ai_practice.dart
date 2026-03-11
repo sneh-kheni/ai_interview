@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'dart:async';
 import 'dart:math';
 import 'dart:convert';
 import 'package:record/record.dart';
 import 'package:path_provider/path_provider.dart';
 import '../services/ai_service.dart';
+import '../data/practice_data.dart';
 
 // ─── Groq powers BOTH transcription (Whisper) and AI feedback (Llama-3) ──────
 // Get your key at: https://console.groq.com
@@ -27,150 +29,12 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
   // FIX: Added AudioRecorder instance here (used in dispose)
   final AudioRecorder _audioRecorder = AudioRecorder();
 
-  final List<Map<String, dynamic>> jobs = [
-    {"title": "Software Engineer", "icon": Icons.code, "color": Color(0xFF6366F1)},
-    {"title": "Flutter Developer", "icon": Icons.flutter_dash, "color": Color(0xFF02569B)},
-    {"title": "Data Scientist", "icon": Icons.analytics, "color": Color(0xFF10B981)},
-    {"title": "Product Manager", "icon": Icons.business_center, "color": Color(0xFFF59E0B)},
-    {"title": "UX Designer", "icon": Icons.design_services, "color": Color(0xFFEC4899)},
-    {"title": "Frontend Developer", "icon": Icons.web, "color": Color(0xFF8B5CF6)},
-    {"title": "Backend Developer", "icon": Icons.storage, "color": Color(0xFF3B82F6)},
-    {"title": "DevOps Engineer", "icon": Icons.settings_applications, "color": Color(0xFF14B8A6)},
-    {"title": "QA Tester", "icon": Icons.bug_report, "color": Color(0xFFEF4444)},
-    {"title": "Business Analyst", "icon": Icons.assessment, "color": Color(0xFF06B6D4)},
-    {"title": "Marketing Specialist", "icon": Icons.campaign, "color": Color(0xFFF97316)},
-    {"title": "Project Manager", "icon": Icons.folder_special, "color": Color(0xFFA855F7)},
-    {"title": "System Administrator", "icon": Icons.admin_panel_settings, "color": Color(0xFF64748B)},
-    {"title": "Cybersecurity Analyst", "icon": Icons.security, "color": Color(0xFF991B1B)},
-    {"title": "Mobile Architect", "icon": Icons.architecture, "color": Color(0xFF0891B2)},
-    {"title": "AI Engineer", "icon": Icons.psychology, "color": Color(0xFF7C3AED)},
-    {"title": "Cloud Architect", "icon": Icons.cloud, "color": Color(0xFF0EA5E9)},
-    {"title": "Database Admin", "icon": Icons.dns, "color": Color(0xFF059669)},
-    {"title": "Network Engineer", "icon": Icons.lan, "color": Color(0xFF2563EB)},
-    {"title": "Fullstack Developer", "icon": Icons.layers, "color": Color(0xFF8B5CF6)},
-  ];
+  final List<Map<String, dynamic>> jobs = practiceJobRoles;
 
-  final List<Map<String, dynamic>> rounds = [
-    {"title": "Technical", "icon": Icons.terminal, "color": Color(0xFF6366F1)},
-    {"title": "HR", "icon": Icons.people, "color": Color(0xFF10B981)},
-    {"title": "Product", "icon": Icons.inventory, "color": Color(0xFFF59E0B)},
-    {"title": "System Design", "icon": Icons.account_tree, "color": Color(0xFFEC4899)},
-  ];
 
-  final Map<String, Map<String, List<String>>> questionBank = {
-    "Software Engineer": {
-      "Technical": [
-        "Explain the difference between a process and a thread.",
-        "How do you handle memory management in your code?",
-        "What is a deadlock and how do you prevent it?",
-        "Describe the CAP theorem.",
-        "What is the difference between SQL and NoSQL?",
-        "Explain Big O notation and why it matters.",
-        "What are SOLID principles?",
-        "How does garbage collection work in Java/Python?",
-        "What is a RESTful API?",
-        "Explain the difference between local and session storage.",
-        "What is CI/CD?",
-        "How do you handle merge conflicts in Git?",
-        "What is the difference between an Interface and Abstract Class?",
-        "What is a singleton pattern?",
-        "Explain how a DNS request works.",
-        "What is the difference between TCP and UDP?",
-        "How do you secure a web application?",
-        "What is dependency injection?",
-        "Explain the concept of recursion.",
-        "How do you optimize a slow database query?",
-      ],
-      "HR": [
-        "Why do you want to work at our company?",
-        "What are your biggest strengths and weaknesses?",
-        "Tell me about a conflict at work and how you resolved it.",
-        "Where do you see yourself in 5 years?",
-        "Describe a time you failed and what you learned.",
-        "How do you handle tight deadlines?",
-        "Tell me about a project you're proud of.",
-        "How do you stay updated with new technologies?",
-        "Describe your ideal work environment.",
-        "How do you handle feedback and criticism?",
-      ],
-    },
-    "Flutter Developer": {
-      "Technical": [
-        "Stateful vs Stateless widgets?",
-        "Explain the Widget lifecycle.",
-        "What is an Isolate?",
-        "How do you manage state (Provider, Bloc, etc)?",
-        "What are Keys in Flutter?",
-        "How does the rendering engine (Skia/Impeller) work?",
-        "What is a FutureBuilder?",
-        "Explain Flutter's 'Everything is a Widget' philosophy.",
-        "How do you reduce app size in Flutter?",
-        "Difference between main() and runApp()?",
-        "What is the use of 'super.initState()'?",
-        "How to perform network calls in Flutter?",
-        "What is a Stream?",
-        "Explain Hot Reload vs Hot Restart.",
-        "How do you handle deep linking?",
-        "What are platform channels?",
-        "How to use Mixins in Dart?",
-        "What is an InheritedWidget?",
-        "Difference between const and final in Dart?",
-        "How do you implement local notifications?",
-      ],
-    },
-    "Data Scientist": {
-      "Technical": [
-        "What is the difference between supervised and unsupervised learning?",
-        "Explain overfitting and how to prevent it.",
-        "What is the bias-variance tradeoff?",
-        "How does a Random Forest work?",
-        "What is a p-value and how do you interpret it?",
-        "Explain L1 vs L2 regularization.",
-        "What are the assumptions of linear regression?",
-        "How do you handle missing data?",
-        "Explain gradient descent and its variants.",
-        "What is cross-validation and why is it used?",
-        "Explain the difference between precision and recall.",
-        "What is a confusion matrix?",
-        "How do you handle class imbalance?",
-        "What is feature engineering?",
-        "Explain the difference between bagging and boosting.",
-        "What is the Central Limit Theorem?",
-        "How do you detect outliers?",
-        "What is PCA?",
-        "Explain the difference between correlation and causation.",
-        "Walk me through a data science project you've done.",
-      ],
-    },
-    "Product Manager": {
-      "Technical": [
-        "How do you prioritize a product roadmap?",
-        "What is an MVP and how do you decide what to include?",
-        "How do you define success metrics for a new feature?",
-        "Describe your process for a product launch.",
-        "How do you handle conflicting stakeholder priorities?",
-        "What is a north star metric?",
-        "How do you use data to drive product decisions?",
-        "Tell me about a product you improved.",
-        "How do you conduct user research?",
-        "What is product-market fit?",
-      ],
-    },
-    "UX Designer": {
-      "Technical": [
-        "Describe your end-to-end design process.",
-        "What is the difference between UX and UI?",
-        "How do you conduct usability testing?",
-        "Explain information architecture.",
-        "How do you ensure accessibility in your designs?",
-        "What is a design system?",
-        "How do you handle negative feedback on your work?",
-        "Explain the Gestalt principles.",
-        "How do you balance business goals with user needs?",
-        "Walk me through a case study from your portfolio.",
-      ],
-    },
-  };
+  final List<Map<String, dynamic>> rounds = practiceRounds;
+
+  final Map<String, Map<String, List<String>>> questionBank = practiceQuestionBank;
 
   @override
   void initState() {
@@ -221,14 +85,14 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: AppColors.background,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
             expandedHeight: 120,
             floating: false,
             pinned: true,
-            backgroundColor: const Color(0xFF6366F1),
+            backgroundColor: AppColors.primary,
             flexibleSpace: FlexibleSpaceBar(
               title: const Text(
                 "AI Practice Interview",
@@ -240,7 +104,7 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                    colors: [AppColors.primary, AppColors.secondary],
                   ),
                 ),
               ),
@@ -260,19 +124,19 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            const Color(0xFF6366F1).withValues(alpha: 0.1),
-                            const Color(0xFF8B5CF6).withValues(alpha: 0.1),
+                            AppColors.primary.withValues(alpha: 0.1),
+                            AppColors.secondary.withValues(alpha: 0.1),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: const Color(0xFF6366F1).withValues(alpha: 0.3)),
+                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
                       ),
                       child: Row(
                         children: [
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF6366F1),
+                              color: AppColors.primary,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Icon(Icons.lightbulb, color: Colors.white, size: 28),
@@ -287,7 +151,7 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF1F2937)),
+                                      color: AppColors.textPrimary),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
@@ -305,14 +169,14 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                     // Job Role Section
                     Row(
                       children: [
-                        const Icon(Icons.work_outline, color: Color(0xFF6366F1), size: 24),
+                        const Icon(Icons.work_outline, color: AppColors.primary, size: 24),
                         const SizedBox(width: 8),
                         const Text(
                           "Select Job Role",
                           style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF1F2937)),
+                              color: AppColors.textPrimary),
                         ),
                       ],
                     ),
@@ -341,7 +205,7 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                           ],
                         ),
                         value: selectedJob,
-                        icon: const Icon(Icons.keyboard_arrow_down, color: Color(0xFF6366F1)),
+                        icon: const Icon(Icons.keyboard_arrow_down, color: AppColors.primary),
                         items: jobs
                             .map((job) => DropdownMenuItem<String>(
                           value: job["title"] as String,
@@ -370,14 +234,14 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                     // Interview Round Section
                     Row(
                       children: [
-                        const Icon(Icons.layers_outlined, color: Color(0xFF6366F1), size: 24),
+                        const Icon(Icons.layers_outlined, color: AppColors.primary, size: 24),
                         const SizedBox(width: 8),
                         const Text(
                           "Interview Round",
                           style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF1F2937)),
+                              color: AppColors.textPrimary),
                         ),
                       ],
                     ),
@@ -439,7 +303,7 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                                     style: TextStyle(
                                       color: isSelected
                                           ? Colors.white
-                                          : const Color(0xFF1F2937),
+                                          : AppColors.textPrimary,
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14,
                                     ),
@@ -487,12 +351,12 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
                       height: 60,
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                          colors: [AppColors.primary, AppColors.secondary],
                         ),
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF6366F1).withValues(alpha: 0.4),
+                            color: AppColors.primary.withValues(alpha: 0.4),
                             blurRadius: 12,
                             offset: const Offset(0, 6),
                           ),
@@ -536,12 +400,12 @@ class _AIPracticeScreenState extends State<AIPracticeScreen> with SingleTickerPr
   Widget _buildStatItem(IconData icon, String value, String label) {
     return Column(
       children: [
-        Icon(icon, color: const Color(0xFF6366F1), size: 28),
+        Icon(icon, color: AppColors.primary, size: 28),
         const SizedBox(height: 8),
         Text(
           value,
           style: const TextStyle(
-              fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF1F2937)),
+              fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
         ),
         const SizedBox(height: 4),
         Text(label, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
@@ -592,18 +456,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
   final AudioRecorder _audioRecorder = AudioRecorder();
 
   // ── FALLBACK (used if Gemini fails) ─────────────────────────────────────────
-  final List<Map<String, dynamic>> _fallbackFeedback = [
-    {"text": "Excellent! You used strong technical terminology and hit the key points.", "score": 95, "emoji": "🎯"},
-    {"text": "Good structure. Try to provide a specific real-world example next time.", "score": 85, "emoji": "👍"},
-    {"text": "A bit brief. Try using the STAR method (Situation, Task, Action, Result).", "score": 75, "emoji": "📝"},
-    {"text": "Very clear communication. Your confidence level is perfect for this role.", "score": 90, "emoji": "💪"},
-    {"text": "You missed the core concept slightly. Review the documentation on this topic.", "score": 65, "emoji": "📚"},
-    {"text": "Great pace! You didn't rush and explained the 'why' behind your answer.", "score": 88, "emoji": "⭐"},
-    {"text": "Solid effort. Try to avoid filler words like 'um' and 'ah'.", "score": 78, "emoji": "💡"},
-    {"text": "Impressive depth. You clearly have hands-on experience with this.", "score": 92, "emoji": "🚀"},
-    {"text": "That answer was okay, but try to relate it more to the business context.", "score": 70, "emoji": "🎓"},
-    {"text": "Brilliant. This is exactly what a senior interviewer is looking for.", "score": 98, "emoji": "🏆"},
-  ];
+  final List<Map<String, dynamic>> _fallbackFeedback = fallbackFeedback;
 
   @override
   void initState() {
@@ -765,10 +618,10 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
   }
 
   Color _getScoreColor(int score) {
-    if (score >= 90) return const Color(0xFF10B981);
-    if (score >= 75) return const Color(0xFF3B82F6);
-    if (score >= 60) return const Color(0xFFF59E0B);
-    return const Color(0xFFEF4444);
+    if (score >= 90) return AppColors.success;
+    if (score >= 75) return AppColors.info;
+    if (score >= 60) return AppColors.warning;
+    return AppColors.error;
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -822,14 +675,14 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF6366F1).withValues(alpha: 0.2),
+                          color: AppColors.primary.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: const Color(0xFF6366F1)),
+                          border: Border.all(color: AppColors.primary),
                         ),
                         child: Text(
                           "${currentQuestionIndex + 1}/${widget.questions.length}",
                           style: const TextStyle(
-                              color: Color(0xFF6366F1),
+                              color: AppColors.primary,
                               fontWeight: FontWeight.bold),
                         ),
                       ),
@@ -858,7 +711,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                                     widget.onComplete();
                                   },
                                   style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color(0xFFEF4444)),
+                                      backgroundColor: AppColors.error),
                                   child: const Text("Exit"),
                                 ),
                               ],
@@ -876,7 +729,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                       value: progress,
                       backgroundColor: Colors.grey.shade800,
                       valueColor:
-                      const AlwaysStoppedAnimation<Color>(Color(0xFF6366F1)),
+                      const AlwaysStoppedAnimation<Color>(AppColors.primary),
                       minHeight: 8,
                     ),
                   ),
@@ -903,10 +756,10 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                         ),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                            color: const Color(0xFF6366F1).withValues(alpha: 0.3)),
+                            color: AppColors.primary.withValues(alpha: 0.3)),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                            color: AppColors.primary.withValues(alpha: 0.1),
                             blurRadius: 20,
                             offset: const Offset(0, 10),
                           ),
@@ -915,7 +768,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                       child: Column(
                         children: [
                           const Icon(Icons.help_outline,
-                              color: Color(0xFF6366F1), size: 40),
+                              color: AppColors.primary, size: 40),
                           const SizedBox(height: 20),
                           Text(
                             widget.questions[currentQuestionIndex],
@@ -941,13 +794,13 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 20, vertical: 10),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF6366F1).withValues(alpha: 0.2),
+                              color: AppColors.primary.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: const Text(
                               "Prepare to speak...",
                               style: TextStyle(
-                                  color: Color(0xFF6366F1),
+                                  color: AppColors.primary,
                                   fontWeight: FontWeight.w600),
                             ),
                           ),
@@ -958,12 +811,12 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               gradient: const LinearGradient(
-                                colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                                colors: [AppColors.primary, AppColors.secondary],
                               ),
                               boxShadow: [
                                 BoxShadow(
                                   color:
-                                  const Color(0xFF6366F1).withValues(alpha: 0.4),
+                                  AppColors.primary.withValues(alpha: 0.4),
                                   blurRadius: 30,
                                   offset: const Offset(0, 10),
                                 ),
@@ -994,11 +847,11 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                               height: 120,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: const Color(0xFFEF4444).withValues(alpha: 0.2),
+                                color: AppColors.error.withValues(alpha: 0.2),
                               ),
                               child: const Center(
                                 child: Icon(Icons.mic,
-                                    color: Color(0xFFEF4444), size: 60),
+                                    color: AppColors.error, size: 60),
                               ),
                             ),
                           ),
@@ -1006,7 +859,7 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                           const Text(
                             "Listening...",
                             style: TextStyle(
-                              color: Color(0xFFEF4444),
+                              color: AppColors.error,
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
                             ),
@@ -1048,12 +901,12 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                             height: 56,
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(
-                                colors: [Color(0xFF10B981), Color(0xFF059669)],
+                                colors: [AppColors.success, AppColors.accentGreenEnd],
                               ),
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFF10B981).withValues(alpha: 0.4),
+                                  color: AppColors.success.withValues(alpha: 0.4),
                                   blurRadius: 12,
                                   offset: const Offset(0, 6),
                                 ),
@@ -1094,18 +947,18 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                             height: 100,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                              color: AppColors.primary.withValues(alpha: 0.1),
                             ),
                             child: const Center(
                               child: CircularProgressIndicator(
-                                  color: Color(0xFF6366F1), strokeWidth: 3),
+                                  color: AppColors.primary, strokeWidth: 3),
                             ),
                           ),
                           const SizedBox(height: 24),
                           const Text(
                             "AI Analyzing...",
                             style: TextStyle(
-                              color: Color(0xFF6366F1),
+                              color: AppColors.primary,
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
                             ),
@@ -1269,14 +1122,14 @@ class _InterviewSessionState extends State<InterviewSession> with TickerProvider
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
                                   colors: [
-                                    Color(0xFF6366F1),
-                                    Color(0xFF8B5CF6)
+                                    AppColors.primary,
+                                    AppColors.secondary
                                   ],
                                 ),
                                 borderRadius: BorderRadius.circular(16),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xFF6366F1)
+                                    color: AppColors.primary
                                         .withValues(alpha: 0.4),
                                     blurRadius: 12,
                                     offset: const Offset(0, 6),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dashboard.dart';
@@ -111,7 +112,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              const Text("Setup Profile 👤", style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF1F2937))),
+              const Text("Setup Profile 👤", style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
               const SizedBox(height: 10),
               const Text("Let us personalize your interview prep journey.", style: TextStyle(fontSize: 16, color: Colors.grey)),
               const SizedBox(height: 40),
@@ -143,7 +144,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _saveProfile,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF6366F1),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                     elevation: 0,
                   ),
@@ -171,10 +172,10 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       controller: controller,
       keyboardType: keyboardType,
       decoration: InputDecoration(
-        prefixIcon: Icon(icon, color: const Color(0xFF6366F1)),
+        prefixIcon: Icon(icon, color: AppColors.primary),
         hintText: hint,
         filled: true,
-        fillColor: const Color(0xFFF5F7FA),
+        fillColor: AppColors.background,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
       ),
     );
@@ -183,10 +184,10 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   Widget _buildDropdown({required String value, required List<String> items, required IconData icon, required ValueChanged<String?> onChanged}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(color: const Color(0xFFF5F7FA), borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(16)),
       child: DropdownButtonFormField<String>(
         initialValue: value,
-        decoration: InputDecoration(prefixIcon: Icon(icon, color: const Color(0xFF6366F1)), border: InputBorder.none),
+        decoration: InputDecoration(prefixIcon: Icon(icon, color: AppColors.primary), border: InputBorder.none),
         items: items.map((job) => DropdownMenuItem(value: job, child: Text(job))).toList(),
         onChanged: onChanged,
       ),

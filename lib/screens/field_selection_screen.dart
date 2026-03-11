@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'questions_library.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -26,14 +27,14 @@ const List<_Field> _fields = [
     emoji: "📊",
     title: "Data Science",
     subtitle: "ML, Statistics, SQL, Python, Pandas",
-    color: Color(0xFF6366F1),
+    color: AppColors.primary,
     available: true,
   ),
   _Field(
     emoji: "💻",
     title: "Software Engineering",
     subtitle: "DSA, System Design, OS, Networking",
-    color: Color(0xFF3B82F6),
+    color: AppColors.info,
   ),
   _Field(
     emoji: "📱",
@@ -45,25 +46,25 @@ const List<_Field> _fields = [
     emoji: "🤖",
     title: "AI / Machine Learning",
     subtitle: "Deep Learning, NLP, CV, MLOps",
-    color: Color(0xFF10B981),
+    color: AppColors.success,
   ),
   _Field(
     emoji: "🗄️",
     title: "Backend Engineering",
     subtitle: "APIs, Databases, Microservices, Cloud",
-    color: Color(0xFF8B5CF6),
+    color: AppColors.secondary,
   ),
   _Field(
     emoji: "📦",
     title: "Product Management",
     subtitle: "Roadmap, Metrics, Stakeholders, PRD",
-    color: Color(0xFFF59E0B),
+    color: AppColors.warning,
   ),
   _Field(
     emoji: "🎨",
     title: "UX / Product Design",
     subtitle: "Research, Wireframes, Systems, Usability",
-    color: Color(0xFFEC4899),
+    color: AppColors.accentPink,
   ),
   _Field(
     emoji: "📈",

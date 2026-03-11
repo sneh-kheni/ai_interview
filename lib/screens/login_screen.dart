@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'signup_screen.dart';
 import '../services/auth_service.dart';
@@ -118,7 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                    colors: [AppColors.primary, AppColors.secondary],
                   ),
                   borderRadius: BorderRadius.circular(20),
                 ),
@@ -130,7 +131,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 style: TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
+                  color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 8),
@@ -165,7 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   },
                   child: const Text(
                     "Forgot Password?",
-                    style: TextStyle(color: Color(0xFF6366F1), fontWeight: FontWeight.w600),
+                    style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
@@ -178,8 +179,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _handleEmailLogin,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF6366F1),
-                    disabledBackgroundColor: const Color(0xFF6366F1).withValues(alpha: 0.6),
+                    backgroundColor: AppColors.primary,
+                    disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.6),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -232,12 +233,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     'assets/google_logo.png', // Add Google logo to assets
                     height: 24,
                     errorBuilder: (context, error, stackTrace) =>
-                    const Icon(Icons.login, color: Color(0xFF6366F1)),
+                    const Icon(Icons.login, color: AppColors.primary),
                   ),
                   label: const Text(
                     "Continue with Google",
                     style: TextStyle(
-                      color: Color(0xFF1F2937),
+                      color: AppColors.textPrimary,
                       fontWeight: FontWeight.w600,
                       fontSize: 15,
                     ),
@@ -271,7 +272,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: const Text(
                         "Sign Up",
                         style: TextStyle(
-                          color: Color(0xFF6366F1),
+                          color: AppColors.primary,
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
                         ),
@@ -295,7 +296,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F7FA),
+        color: AppColors.background,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.grey.shade200),
       ),
@@ -322,7 +323,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget _buildPasswordField() {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F7FA),
+        color: AppColors.background,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.grey.shade200),
       ),

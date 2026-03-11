@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 
 class FeedbackScreen extends StatelessWidget {
   final Map<String, dynamic> feedbackData;
@@ -52,7 +53,7 @@ class FeedbackScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FE),
+      backgroundColor: AppColors.surfaceVariant,
       appBar: AppBar(
         title: const Text(
           "Interview Feedback",
@@ -73,7 +74,7 @@ class FeedbackScreen extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                  colors: [AppColors.primary, AppColors.secondary],
                 ),
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -153,7 +154,7 @@ class FeedbackScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1F2937),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -162,8 +163,8 @@ class FeedbackScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          const Color(0xFF10B981).withValues(alpha: 0.1),
-                          const Color(0xFF059669).withValues(alpha: 0.1),
+                          AppColors.success.withValues(alpha: 0.1),
+                          AppColors.accentGreenEnd.withValues(alpha: 0.1),
                         ],
                       ),
                       borderRadius: BorderRadius.circular(16),
@@ -175,7 +176,7 @@ class FeedbackScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 48,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF10B981),
+                            color: AppColors.success,
                           ),
                         ),
                         const Text(
@@ -196,19 +197,19 @@ class FeedbackScreen extends StatelessWidget {
                         "Communication",
                         feedbackData['communicationScore'] ?? 0,
                         Icons.chat_bubble_outline,
-                        const Color(0xFF6366F1),
+                        AppColors.primary,
                       ),
                       _buildScoreItem(
                         "Confidence",
                         feedbackData['confidenceScore'] ?? 0,
                         Icons.psychology,
-                        const Color(0xFFEC4899),
+                        AppColors.accentPink,
                       ),
                       _buildScoreItem(
                         "Technical",
                         feedbackData['technicalScore'] ?? 0,
                         Icons.code,
-                        const Color(0xFFF59E0B),
+                        AppColors.warning,
                       ),
                     ],
                   ),
@@ -221,7 +222,7 @@ class FeedbackScreen extends StatelessWidget {
             _buildSection(
               "Strengths",
               Icons.thumb_up,
-              const Color(0xFF10B981),
+              AppColors.success,
               feedbackData['strengths'] as List<String>? ?? [],
             ),
             const SizedBox(height: 20),
@@ -230,7 +231,7 @@ class FeedbackScreen extends StatelessWidget {
             _buildSection(
               "Areas for Improvement",
               Icons.trending_up,
-              const Color(0xFFEF4444),
+              AppColors.error,
               feedbackData['weaknesses'] as List<String>? ?? [],
             ),
             const SizedBox(height: 24),
@@ -241,13 +242,13 @@ class FeedbackScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF6366F1).withValues(alpha: 0.1),
-                    const Color(0xFF8B5CF6).withValues(alpha: 0.1),
+                    AppColors.primary.withValues(alpha: 0.1),
+                    AppColors.secondary.withValues(alpha: 0.1),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: const Color(0xFF6366F1).withValues(alpha: 0.3),
+                  color: AppColors.primary.withValues(alpha: 0.3),
                 ),
               ),
               child: Column(
@@ -255,14 +256,14 @@ class FeedbackScreen extends StatelessWidget {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.calendar_today, color: Color(0xFF6366F1), size: 24),
+                      Icon(Icons.calendar_today, color: AppColors.primary, size: 24),
                       SizedBox(width: 12),
                       Text(
                         "Action Plan - Next 7 Days",
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1F2937),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
@@ -298,14 +299,14 @@ class FeedbackScreen extends StatelessWidget {
                   children: [
                     const Row(
                       children: [
-                        Icon(Icons.menu_book, color: Color(0xFFF59E0B), size: 24),
+                        Icon(Icons.menu_book, color: AppColors.warning, size: 24),
                         SizedBox(width: 12),
                         Text(
                           "Recommended Resources",
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF1F2937),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ],
@@ -338,14 +339,14 @@ class FeedbackScreen extends StatelessWidget {
                   children: [
                     const Row(
                       children: [
-                        Icon(Icons.notes, color: Color(0xFF8B5CF6), size: 24),
+                        Icon(Icons.notes, color: AppColors.secondary, size: 24),
                         SizedBox(width: 12),
                         Text(
                           "Interviewer's Notes",
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF1F2937),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ],
@@ -355,7 +356,7 @@ class FeedbackScreen extends StatelessWidget {
                       feedbackData['detailedNotes'],
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF1F2937),
+                        color: AppColors.textPrimary,
                         height: 1.6,
                       ),
                     ),
@@ -373,7 +374,7 @@ class FeedbackScreen extends StatelessWidget {
                   Navigator.pop(context);
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF6366F1),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),
@@ -459,7 +460,7 @@ class FeedbackScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
+                  color: AppColors.textPrimary,
                 ),
               ),
             ],
@@ -492,7 +493,7 @@ class FeedbackScreen extends StatelessWidget {
               text,
               style: const TextStyle(
                 fontSize: 14,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
                 height: 1.5,
               ),
             ),
@@ -512,7 +513,7 @@ class FeedbackScreen extends StatelessWidget {
             width: 28,
             height: 28,
             decoration: BoxDecoration(
-              color: const Color(0xFF6366F1),
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Center(
@@ -532,7 +533,7 @@ class FeedbackScreen extends StatelessWidget {
               text,
               style: const TextStyle(
                 fontSize: 14,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
                 height: 1.5,
               ),
             ),
@@ -548,12 +549,12 @@ class FeedbackScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: const Color(0xFFF59E0B).withValues(alpha: 0.1),
+          color: AppColors.warning.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
-            const Icon(Icons.link, color: Color(0xFFF59E0B), size: 20),
+            const Icon(Icons.link, color: AppColors.warning, size: 20),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -561,7 +562,7 @@ class FeedbackScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF1F2937),
+                  color: AppColors.textPrimary,
                 ),
               ),
             ),

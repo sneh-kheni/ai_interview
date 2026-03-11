@@ -31,5 +31,10 @@ class DatabaseService {
     return snapshot.count ?? 0;
   }
   
+  /// Save or update a booking document
+  Future<void> saveBooking(String bookingId, Map<String, dynamic> data) async {
+    await _firestore.collection('bookings').doc(bookingId).set(data);
+  }
+
   // Future enhancements: add methods for bookings, questions, etc.
 }

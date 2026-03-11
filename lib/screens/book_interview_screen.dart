@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'interviewer_profile_screen.dart';
 import 'booking_confirmation_screen.dart';
 import '../services/sms_service.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+import '../services/auth_service.dart';
+import '../services/database_service.dart';
 
 class BookInterviewScreen extends StatefulWidget {
   const BookInterviewScreen({super.key});
@@ -23,25 +24,25 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
       "time": "09:00 AM - 12:00 PM",
       "icon": Icons.wb_sunny,
       "label": "Morning",
-      "color": Color(0xFFF59E0B),
+      "color": AppColors.warning,
     },
     {
       "time": "02:00 PM - 05:00 PM",
       "icon": Icons.light_mode,
       "label": "Afternoon",
-      "color": Color(0xFFEC4899),
+      "color": AppColors.accentPink,
     },
     {
       "time": "05:00 PM - 08:00 PM",
       "icon": Icons.wb_twilight,
       "label": "Evening",
-      "color": Color(0xFF8B5CF6),
+      "color": AppColors.secondary,
     },
     {
       "time": "08:00 PM - 11:00 PM",
       "icon": Icons.nightlight_round,
       "label": "Night",
-      "color": Color(0xFF6366F1),
+      "color": AppColors.primary,
     },
   ];
 
@@ -81,7 +82,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: AppColors.background,
       body: CustomScrollView(
         slivers: [
           // Modern App Bar
@@ -89,7 +90,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
             expandedHeight: 120,
             floating: false,
             pinned: true,
-            backgroundColor: const Color(0xFF6366F1),
+            backgroundColor: AppColors.primary,
             flexibleSpace: FlexibleSpaceBar(
               title: const Text(
                 "Book Mock Interview",
@@ -102,8 +103,8 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      const Color(0xFF6366F1),
-                      const Color(0xFF8B5CF6),
+                      AppColors.primary,
+                      AppColors.secondary,
                     ],
                   ),
                 ),
@@ -125,13 +126,13 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            const Color(0xFF10B981).withValues(alpha: 0.1),
-                            const Color(0xFF059669).withValues(alpha: 0.1),
+                            AppColors.success.withValues(alpha: 0.1),
+                            AppColors.accentGreenEnd.withValues(alpha: 0.1),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: const Color(0xFF10B981).withValues(alpha: 0.3),
+                          color: AppColors.success.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Row(
@@ -139,7 +140,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF10B981),
+                              color: AppColors.success,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Icon(
@@ -158,7 +159,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF1F2937),
+                                    color: AppColors.textPrimary,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -183,12 +184,12 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                            color: AppColors.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Icon(
                             Icons.calendar_month,
-                            color: Color(0xFF6366F1),
+                            color: AppColors.primary,
                             size: 20,
                           ),
                         ),
@@ -198,7 +199,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF1F2937),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ],
@@ -217,9 +218,9 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                             return Theme(
                               data: Theme.of(context).copyWith(
                                 colorScheme: const ColorScheme.light(
-                                  primary: Color(0xFF6366F1),
+                                  primary: AppColors.primary,
                                   onPrimary: Colors.white,
-                                  onSurface: Color(0xFF1F2937),
+                                  onSurface: AppColors.textPrimary,
                                 ),
                               ),
                               child: child!,
@@ -235,7 +236,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: const Color(0xFF6366F1).withValues(alpha: 0.2),
+                            color: AppColors.primary.withValues(alpha: 0.2),
                             width: 2,
                           ),
                           boxShadow: [
@@ -252,7 +253,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
-                                  colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                                  colors: [AppColors.primary, AppColors.secondary],
                                 ),
                                 borderRadius: BorderRadius.circular(12),
                               ),
@@ -280,7 +281,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                                     style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF1F2937),
+                                      color: AppColors.textPrimary,
                                     ),
                                   ),
                                 ],
@@ -289,7 +290,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                             const Icon(
                               Icons.arrow_forward_ios_rounded,
                               size: 20,
-                              color: Color(0xFF6366F1),
+                              color: AppColors.primary,
                             ),
                           ],
                         ),
@@ -303,12 +304,12 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                            color: AppColors.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Icon(
                             Icons.access_time_rounded,
-                            color: Color(0xFF6366F1),
+                            color: AppColors.primary,
                             size: 20,
                           ),
                         ),
@@ -318,7 +319,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF1F2937),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ],
@@ -398,7 +399,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                                     style: TextStyle(
                                       color: isSelected
                                           ? Colors.white
-                                          : const Color(0xFF1F2937),
+                                          : AppColors.textPrimary,
                                       fontWeight: FontWeight.bold,
                                       fontSize: 16,
                                     ),
@@ -446,29 +447,29 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF1F2937),
+                              color: AppColors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 16),
                           _buildFeatureItem(
                             Icons.video_call,
                             "Live 1-on-1 Video Interview",
-                            const Color(0xFF6366F1),
+                            AppColors.primary,
                           ),
                           _buildFeatureItem(
                             Icons.feedback,
                             "Detailed Feedback Report",
-                            const Color(0xFF10B981),
+                            AppColors.success,
                           ),
                           _buildFeatureItem(
                             Icons.timer,
                             "60 Minutes Session",
-                            const Color(0xFFF59E0B),
+                            AppColors.warning,
                           ),
                           _buildFeatureItem(
                             Icons.workspace_premium,
                             "Expert Interviewer",
-                            const Color(0xFFEC4899),
+                            AppColors.accentPink,
                           ),
                         ],
                       ),
@@ -512,7 +513,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1F2937),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                 ],
@@ -524,7 +525,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                 decoration: BoxDecoration(
                   gradient: selectedSlot != null
                       ? const LinearGradient(
-                    colors: [Color(0xFF10B981), Color(0xFF059669)],
+                    colors: [AppColors.success, AppColors.accentGreenEnd],
                   )
                       : null,
                   color: selectedSlot == null ? Colors.grey.shade300 : null,
@@ -532,7 +533,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                   boxShadow: selectedSlot != null
                       ? [
                     BoxShadow(
-                      color: const Color(0xFF10B981).withValues(alpha: 0.4),
+                      color: AppColors.success.withValues(alpha: 0.4),
                       blurRadius: 12,
                       offset: const Offset(0, 6),
                     ),
@@ -591,7 +592,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
               text,
               style: const TextStyle(
                 fontSize: 15,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -628,12 +629,12 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                color: AppColors.success.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.check_circle,
-                color: Color(0xFF10B981),
+                color: AppColors.success,
                 size: 48,
               ),
             ),
@@ -643,7 +644,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
@@ -658,7 +659,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8F9FE),
+                color: AppColors.surfaceVariant,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
@@ -734,7 +735,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF1F2937),
+                              color: AppColors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -751,7 +752,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                     const Icon(
                       Icons.arrow_forward_ios,
                       size: 16,
-                      color: Color(0xFF6366F1),
+                      color: AppColors.primary,
                     ),
                   ],
                 ),
@@ -763,10 +764,10 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                color: AppColors.success.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.3),
+                  color: AppColors.success.withValues(alpha: 0.3),
                 ),
               ),
               child: Row(
@@ -774,7 +775,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                   Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF10B981),
+                      color: AppColors.success,
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: const Icon(
@@ -789,7 +790,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                       "If session not useful, contact us - we'll make it right.",
                       style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF059669),
+                        color: AppColors.accentGreenEnd,
                         fontWeight: FontWeight.w500,
                         height: 1.3,
                       ),
@@ -804,13 +805,13 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF10B981).withValues(alpha: 0.1),
-                    const Color(0xFF059669).withValues(alpha: 0.1),
+                    AppColors.success.withValues(alpha: 0.1),
+                    AppColors.accentGreenEnd.withValues(alpha: 0.1),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.3),
+                  color: AppColors.success.withValues(alpha: 0.3),
                 ),
               ),
               child: Row(
@@ -821,7 +822,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF1F2937),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   Text(
@@ -829,7 +830,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF10B981),
+                      color: AppColors.success,
                     ),
                   ),
                 ],
@@ -841,12 +842,12 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
               height: 56,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF10B981), Color(0xFF059669)],
+                  colors: [AppColors.success, AppColors.accentGreenEnd],
                 ),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF10B981).withValues(alpha: 0.4),
+                    color: AppColors.success.withValues(alpha: 0.4),
                     blurRadius: 12,
                     offset: const Offset(0, 6),
                   ),
@@ -894,10 +895,10 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+            color: AppColors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, color: const Color(0xFF6366F1), size: 20),
+          child: Icon(icon, color: AppColors.primary, size: 20),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -917,7 +918,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF1F2937),
+                  color: AppColors.textPrimary,
                 ),
               ),
             ],
@@ -933,7 +934,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
       context: context,
       barrierDismissible: false,
       builder: (context) => const Center(
-        child: CircularProgressIndicator(color: Color(0xFF6366F1)),
+        child: CircularProgressIndicator(color: AppColors.primary),
       ),
     );
 
@@ -943,7 +944,8 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
       final String meetingLink = "https://meet.google.com/abc-defg-hij";
 
       // 2. Get current user info
-      final User? currentUser = FirebaseAuth.instance.currentUser;
+      // 2. Get current user info
+      final currentUser = AuthService().currentUser;
       String intervieweeName = currentUser?.displayName ?? "User";
       String intervieweePhone = "+91 98765 43210"; // Get from user profile
 
@@ -976,9 +978,9 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
         bookingId: bookingId,
       );
 
-      // 7. Save booking to Firestore (optional but recommended)
+      // 7. Save booking to Firestore via DatabaseService
       if (currentUser != null) {
-        await FirebaseFirestore.instance.collection('bookings').doc(bookingId).set({
+        await DatabaseService().saveBooking(bookingId, {
           'bookingId': bookingId,
           'intervieweeId': currentUser.uid,
           'intervieweeName': intervieweeName,
@@ -986,12 +988,12 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
           'interviewerId': 'interviewer_id_here', // Get from database
           'interviewerName': interviewerName,
           'interviewerPhone': interviewerPhone,
-          'date': Timestamp.fromDate(selectedDate),
+          'date': selectedDate.toIso8601String(),
           'timeSlot': timeSlot,
           'meetingLink': meetingLink,
           'status': 'confirmed',
           'amount': 280,
-          'createdAt': FieldValue.serverTimestamp(),
+          'createdAt': DateTime.now().toIso8601String(),
         });
       }
 
@@ -1004,7 +1006,7 @@ class _BookInterviewScreenState extends State<BookInterviewScreen> with SingleTi
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text("📱 SMS sent to interviewer successfully!"),
-              backgroundColor: Color(0xFF10B981),
+              backgroundColor: AppColors.success,
               duration: Duration(seconds: 2),
             ),
           );

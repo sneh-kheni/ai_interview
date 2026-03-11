@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 
 enum Difficulty { beginner, intermediate, advanced }
 enum QuestionTag { mustKnow, frequentlyAsked, highImpact, normal }
@@ -54,7 +55,7 @@ final List<DSTopicSection> dsTopics = [
     title: "Python for Data Science",
     subtitle: "Core syntax, Pandas, NumPy, OOP",
     emoji: "🐍",
-    color: const Color(0xFF3B82F6),
+    color: AppColors.info,
     questions: [
       DSQuestion(
         question: "Difference between a Python list and a NumPy array?",
@@ -71,7 +72,7 @@ final List<DSTopicSection> dsTopics = [
     title: "Machine Learning",
     subtitle: "Regression, Tuning, & Overfitting",
     emoji: "🤖",
-    color: const Color(0xFF10B981),
+    color: AppColors.success,
     questions: [],
   ),
 ];

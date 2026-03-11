@@ -169,13 +169,13 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                            color: AppColors.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Icon(Icons.school_rounded, color: Color(0xFF6366F1), size: 20),
+                          child: const Icon(Icons.school_rounded, color: AppColors.primary, size: 20),
                         ),
                         const SizedBox(width: 12),
-                        const Text("Learning Resources", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF1F2937))),
+                        const Text("Learning Resources", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                       ],
                     ),
                   ),
@@ -274,7 +274,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                      colors: [AppColors.primary, AppColors.secondary],
                     ),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -287,7 +287,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1F2937),
+                      color: AppColors.textPrimary,
                       height: 1.3,
                     ),
                   ),
@@ -300,7 +300,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8F9FE),
+                color: AppColors.surfaceVariant,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
@@ -317,10 +317,10 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                           Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                              color: AppColors.success.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Icon(Icons.currency_rupee, color: Color(0xFF10B981), size: 18),
+                            child: const Icon(Icons.currency_rupee, color: AppColors.success, size: 18),
                           ),
                           const SizedBox(width: 8),
                           const Text(
@@ -338,7 +338,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF10B981),
+                          color: AppColors.success,
                         ),
                       ),
                     ],
@@ -358,7 +358,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                   MaterialPageRoute(builder: (context) => const BookInterviewScreen()),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF6366F1),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -390,11 +390,11 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                   context,
                   MaterialPageRoute(builder: (context) => const HowItWorksScreen()),
                 ),
-                icon: const Icon(Icons.info_outline, size: 16, color: Color(0xFF6366F1)),
+                icon: const Icon(Icons.info_outline, size: 16, color: AppColors.primary),
                 label: const Text(
                   "How the interview works",
                   style: TextStyle(
-                    color: Color(0xFF6366F1),
+                    color: AppColors.primary,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
@@ -413,10 +413,10 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
         Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+            color: AppColors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, color: const Color(0xFF6366F1), size: 18),
+          child: Icon(icon, color: AppColors.primary, size: 18),
         ),
         const SizedBox(width: 12),
         Text(
@@ -424,7 +424,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
           style: const TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF1F2937),
+            color: AppColors.textPrimary,
           ),
         ),
         const SizedBox(width: 8),

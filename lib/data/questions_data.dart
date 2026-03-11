@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // DATA MODELS
@@ -17,9 +18,9 @@ extension DifficultyLabel on Difficulty {
   }
   Color get color {
     switch (this) {
-      case Difficulty.beginner: return const Color(0xFF10B981);
-      case Difficulty.intermediate: return const Color(0xFFF59E0B);
-      case Difficulty.advanced: return const Color(0xFFEF4444);
+      case Difficulty.beginner: return AppColors.success;
+      case Difficulty.intermediate: return AppColors.warning;
+      case Difficulty.advanced: return AppColors.error;
     }
   }
 }
@@ -35,9 +36,9 @@ extension TagLabel on QuestionTag {
   }
   Color get color {
     switch (this) {
-      case QuestionTag.mustKnow: return const Color(0xFFEF4444);
-      case QuestionTag.frequentlyAsked: return const Color(0xFF6366F1);
-      case QuestionTag.highImpact: return const Color(0xFF10B981);
+      case QuestionTag.mustKnow: return AppColors.error;
+      case QuestionTag.frequentlyAsked: return AppColors.primary;
+      case QuestionTag.highImpact: return AppColors.success;
       case QuestionTag.normal: return Colors.transparent;
     }
   }
@@ -96,7 +97,7 @@ final List<DSTopicSection> dsTopics = [
     title: "Python for Data Science",
     subtitle: "Core syntax, Pandas, NumPy, OOP",
     emoji: "🐍",
-    color: const Color(0xFF3B82F6),
+    color: AppColors.info,
     questions: [
       DSQuestion(
         question: "What is the difference between a Python list and a NumPy array?",
@@ -153,7 +154,7 @@ final List<DSTopicSection> dsTopics = [
     title: "Statistics & Probability",
     subtitle: "Distributions, hypothesis testing, inference",
     emoji: "📊",
-    color: const Color(0xFF6366F1),
+    color: AppColors.primary,
     questions: [
       DSQuestion(
         question: "What is a p-value and how do you interpret it?",
@@ -214,7 +215,7 @@ final List<DSTopicSection> dsTopics = [
     title: "Machine Learning",
     subtitle: "Algorithms, model selection, evaluation",
     emoji: "🤖",
-    color: const Color(0xFF10B981),
+    color: AppColors.success,
     questions: [
       DSQuestion(
         question: "What is overfitting and how do you prevent it?",
@@ -277,7 +278,7 @@ final List<DSTopicSection> dsTopics = [
     title: "SQL for Data Science",
     subtitle: "Joins, aggregations, window functions",
     emoji: "🗄️",
-    color: const Color(0xFFF59E0B),
+    color: AppColors.warning,
     questions: [
       DSQuestion(
         question: "Explain the different types of SQL JOINs.",
@@ -323,7 +324,7 @@ final List<DSTopicSection> dsTopics = [
     title: "Project & Case Study",
     subtitle: "Explain your ML projects confidently",
     emoji: "💼",
-    color: const Color(0xFFEC4899),
+    color: AppColors.accentPink,
     questions: [
       DSQuestion(
         question: "Walk me through a Data Science project you've worked on.",
@@ -358,7 +359,7 @@ final List<DSTopicSection> dsTopics = [
     title: "HR & Behavioral",
     subtitle: "Communication, confidence, self-presentation",
     emoji: "🧠",
-    color: const Color(0xFF8B5CF6),
+    color: AppColors.secondary,
     questions: [
       DSQuestion(
         question: "Why do you want to pursue Data Science?",

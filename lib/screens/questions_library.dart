@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 
 import '../data/questions_data.dart';
 
@@ -145,7 +146,7 @@ class QuestionsLibraryScreen extends StatelessWidget {
             child: LinearProgressIndicator(
               value: percent,
               backgroundColor: const Color(0xFFF3F4F6),
-              valueColor: const AlwaysStoppedAnimation(Color(0xFF6366F1)),
+              valueColor: const AlwaysStoppedAnimation(AppColors.primary),
               minHeight: 6,
             ),
           ),
@@ -452,12 +453,12 @@ class _QuestionListScreenState extends State<_QuestionListScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
                       color: _showFilterPanel
-                          ? const Color(0xFF6366F1)
+                          ? AppColors.primary
                           : const Color(0xFFF7F8FC),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: _showFilterPanel
-                            ? const Color(0xFF6366F1)
+                            ? AppColors.primary
                             : const Color(0xFFE5E7EB),
                       ),
                     ),
@@ -510,7 +511,7 @@ class _QuestionListScreenState extends State<_QuestionListScreen> {
                       _FilterChip(
                         label: "All",
                         selected: _filterDifficulty == null,
-                        color: const Color(0xFF6366F1),
+                        color: AppColors.primary,
                         onTap: () =>
                             setState(() => _filterDifficulty = null),
                       ),
@@ -537,20 +538,20 @@ class _QuestionListScreenState extends State<_QuestionListScreen> {
                       _FilterChip(
                         label: "All",
                         selected: _filterTag == null,
-                        color: const Color(0xFF6366F1),
+                        color: AppColors.primary,
                         onTap: () => setState(() => _filterTag = null),
                       ),
                       _FilterChip(
                         label: "Must Know",
                         selected: _filterTag == QuestionTag.mustKnow,
-                        color: const Color(0xFFEF4444),
+                        color: AppColors.error,
                         onTap: () => setState(
                                 () => _filterTag = QuestionTag.mustKnow),
                       ),
                       _FilterChip(
                         label: "High Impact",
                         selected: _filterTag == QuestionTag.highImpact,
-                        color: const Color(0xFF10B981),
+                        color: AppColors.success,
                         onTap: () => setState(
                                 () => _filterTag = QuestionTag.highImpact),
                       ),
@@ -558,7 +559,7 @@ class _QuestionListScreenState extends State<_QuestionListScreen> {
                         label: "Frequent",
                         selected:
                         _filterTag == QuestionTag.frequentlyAsked,
-                        color: const Color(0xFF6366F1),
+                        color: AppColors.primary,
                         onTap: () => setState(() =>
                         _filterTag = QuestionTag.frequentlyAsked),
                       ),
@@ -711,7 +712,7 @@ class _QuestionCardState extends State<_QuestionCard>
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: reviewed
-              ? const Color(0xFF10B981).withValues(alpha: 0.3)
+              ? AppColors.success.withValues(alpha: 0.3)
               : const Color(0xFFE5E7EB),
         ),
       ),
@@ -738,7 +739,7 @@ class _QuestionCardState extends State<_QuestionCard>
                       const Spacer(),
                       if (reviewed)
                         const Icon(Icons.check_circle_rounded,
-                            color: Color(0xFF10B981), size: 16),
+                            color: AppColors.success, size: 16),
                       const SizedBox(width: 6),
                       AnimatedRotation(
                         turns: _expanded ? 0.5 : 0,
@@ -886,7 +887,7 @@ class _QuestionCardState extends State<_QuestionCard>
                           text: q.howToAnswer!,
                           bg: const Color(0xFFF0FDF4),
                           border: const Color(0xFFBBF7D0),
-                          iconColor: const Color(0xFF10B981),
+                          iconColor: AppColors.success,
                           textColor: const Color(0xFF166534),
                         ),
                       ],
@@ -900,7 +901,7 @@ class _QuestionCardState extends State<_QuestionCard>
                           text: q.commonMistake!,
                           bg: const Color(0xFFFEF2F2),
                           border: const Color(0xFFFECACA),
-                          iconColor: const Color(0xFFEF4444),
+                          iconColor: AppColors.error,
                           textColor: const Color(0xFF7F1D1D),
                         ),
                       ],
@@ -914,7 +915,7 @@ class _QuestionCardState extends State<_QuestionCard>
                           text: q.interviewerInsight!,
                           bg: const Color(0xFFFFFBEB),
                           border: const Color(0xFFFDE68A),
-                          iconColor: const Color(0xFFF59E0B),
+                          iconColor: AppColors.warning,
                           textColor: const Color(0xFF78350F),
                         ),
                       ],
@@ -968,12 +969,12 @@ class _QuestionCardState extends State<_QuestionCard>
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           decoration: BoxDecoration(
                             color: q.isReviewed
-                                ? const Color(0xFF10B981)
+                                ? AppColors.success
                                 : Colors.white,
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
                               color: q.isReviewed
-                                  ? const Color(0xFF10B981)
+                                  ? AppColors.success
                                   : const Color(0xFFE5E7EB),
                             ),
                           ),

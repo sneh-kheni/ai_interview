@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 
 class InterviewTipsScreen extends StatelessWidget {
   const InterviewTipsScreen({super.key});
@@ -6,7 +7,7 @@ class InterviewTipsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FE),
+      backgroundColor: AppColors.surfaceVariant,
       appBar: AppBar(
         title: const Text("Interview Pro Tips", style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
@@ -25,25 +26,25 @@ class InterviewTipsScreen extends StatelessWidget {
             Icons.star_rounded,
             "Master the STAR Method",
             "Structure your answers: Situation, Task, Action, and Result to show impact.",
-            const Color(0xFF6366F1),
+            AppColors.primary,
           ),
           _buildTipCard(
             Icons.visibility_rounded,
             "Mind Your Body Language",
             "Maintain eye contact and sit upright to project confidence and engagement.",
-            const Color(0xFF10B981),
+            AppColors.success,
           ),
           _buildTipCard(
             Icons.record_voice_over_rounded,
             "The 2-Minute Rule",
             "Keep your answers between 90 seconds and 2 minutes to stay concise and relevant.",
-            const Color(0xFFF59E0B),
+            AppColors.warning,
           ),
           _buildTipCard(
             Icons.question_answer_rounded,
             "Ask Smart Questions",
             "Always prepare 3 questions for the interviewer to show your interest in the role.",
-            const Color(0xFFEC4899),
+            AppColors.accentPink,
           ),
         ],
       ),

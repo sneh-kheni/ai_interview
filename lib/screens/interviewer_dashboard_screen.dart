@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import '../theme/app_colors.dart';
+import '../data/interviewer_data.dart';
+import '../services/auth_service.dart';
 
 class InterviewerDashboardScreen extends StatefulWidget {
   const InterviewerDashboardScreen({super.key});
@@ -9,61 +11,15 @@ class InterviewerDashboardScreen extends StatefulWidget {
 }
 
 class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen> {
-  final User? user = FirebaseAuth.instance.currentUser;
+  final user = AuthService().currentUser;
 
-  // Dummy interview data
-  final List<Map<String, dynamic>> upcomingInterviews = [
-    {
-      'id': '1',
-      'intervieweeName': 'Sneha Patel',
-      'phone': '+91 98765 43210',
-      'date': '10 Feb 2026',
-      'time': '05:00 PM - 08:00 PM',
-      'role': 'Software Engineer',
-      'experience': '3-5 years',
-      'status': 'upcoming',
-    },
-    {
-      'id': '2',
-      'intervieweeName': 'Rahul Sharma',
-      'phone': '+91 98765 43211',
-      'date': '12 Feb 2026',
-      'time': '02:00 PM - 05:00 PM',
-      'role': 'Product Manager',
-      'experience': '5+ years',
-      'status': 'upcoming',
-    },
-  ];
-
-  final List<Map<String, dynamic>> completedInterviews = [
-    {
-      'id': '3',
-      'intervieweeName': 'Amit Kumar',
-      'phone': '+91 98765 43212',
-      'date': '5 Feb 2026',
-      'time': '09:00 AM - 12:00 PM',
-      'role': 'Data Scientist',
-      'experience': '1-2 years',
-      'status': 'completed',
-      'rating': 5,
-    },
-    {
-      'id': '4',
-      'intervieweeName': 'Priya Singh',
-      'phone': '+91 98765 43213',
-      'date': '3 Feb 2026',
-      'time': '05:00 PM - 08:00 PM',
-      'role': 'UI/UX Designer',
-      'experience': 'Entry Level',
-      'status': 'completed',
-      'rating': 4,
-    },
-  ];
+  final List<Map<String, dynamic>> upcomingInterviews = sampleUpcomingInterviews;
+  final List<Map<String, dynamic>> completedInterviews = sampleCompletedInterviews;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
@@ -75,7 +31,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                    colors: [AppColors.primary, AppColors.secondary],
                   ),
                 ),
                 child: Padding(
@@ -163,12 +119,12 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                        color: AppColors.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
                         Icons.calendar_today,
-                        color: Color(0xFF6366F1),
+                        color: AppColors.primary,
                         size: 20,
                       ),
                     ),
@@ -178,14 +134,14 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const Spacer(),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF6366F1),
+                        color: AppColors.primary,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
@@ -229,12 +185,12 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                        color: AppColors.success.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
                         Icons.check_circle,
-                        color: Color(0xFF10B981),
+                        color: AppColors.success,
                         size: 20,
                       ),
                     ),
@@ -244,7 +200,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
@@ -329,11 +285,11 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
             children: [
               CircleAvatar(
                 radius: 25,
-                backgroundColor: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                 child: Text(
                   interview['intervieweeName'].toString().substring(0, 1).toUpperCase(),
                   style: const TextStyle(
-                    color: Color(0xFF6366F1),
+                    color: AppColors.primary,
                     fontWeight: FontWeight.bold,
                     fontSize: 20,
                   ),
@@ -349,7 +305,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -373,17 +329,17 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF59E0B).withValues(alpha: 0.1),
+                    color: AppColors.warning.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.star, size: 16, color: Color(0xFFF59E0B)),
+                      const Icon(Icons.star, size: 16, color: AppColors.warning),
                       const SizedBox(width: 4),
                       Text(
                         "${interview['rating']}",
                         style: const TextStyle(
-                          color: Color(0xFFF59E0B),
+                          color: AppColors.warning,
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
                         ),
@@ -445,8 +401,8 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                     icon: const Icon(Icons.call, size: 18),
                     label: const Text("Contact"),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF6366F1),
-                      side: const BorderSide(color: Color(0xFF6366F1)),
+                      foregroundColor: AppColors.primary,
+                      side: const BorderSide(color: AppColors.primary),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -464,7 +420,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                     icon: const Icon(Icons.videocam, size: 18),
                     label: const Text("Details"),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF6366F1),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -516,7 +472,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 24),
@@ -524,10 +480,10 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                  color: AppColors.success.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.call, color: Color(0xFF10B981)),
+                child: const Icon(Icons.call, color: AppColors.success),
               ),
               title: const Text("Call"),
               subtitle: Text(interview['phone']),
@@ -545,10 +501,10 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                  color: AppColors.success.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.chat, color: Color(0xFF10B981)),
+                child: const Icon(Icons.chat, color: AppColors.success),
               ),
               title: const Text("WhatsApp"),
               subtitle: Text(interview['phone']),
@@ -583,7 +539,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
+                  color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 20),
@@ -597,7 +553,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                  color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
@@ -616,7 +572,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                       "https://meet.google.com/abc-defg-hij",
                       style: TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF6366F1),
+                        color: AppColors.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -629,7 +585,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF6366F1),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -672,7 +628,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               value,
               style: const TextStyle(
                 fontSize: 14,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
                 fontWeight: FontWeight.w600,
               ),
             ),
