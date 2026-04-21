@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../data/opportunities_data.dart';
+import '../models/job_listing.dart';
 
 class FindOpportunitiesScreen extends StatefulWidget {
   const FindOpportunitiesScreen({super.key});
@@ -14,70 +16,9 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
   late Animation<double> _fadeAnimation;
   Set<int> savedJobs = {};
 
-  final List<String> filters = ["All", "Remote", "Full-time", "Contract", "High Match"];
+  final List<String> filters = opportunityFilters;
 
-  final List<Map<String, dynamic>> jobs = [
-    {
-      "title": "Junior Flutter Developer",
-      "company": "TechStream Solutions",
-      "location": "Remote / Mumbai",
-      "salary": "₹8L - ₹12L",
-      "match": 95,
-      "type": "Full-time",
-      "logo": Icons.flutter_dash,
-      "logoColor": Color(0xFF02569B),
-      "postedTime": "2 days ago",
-      "applicants": "24 applicants",
-      "isRemote": true,
-      "skills": ["Flutter", "Dart", "Firebase"],
-      "description": "We're looking for a passionate Flutter developer to join our growing team.",
-    },
-    {
-      "title": "App Publishing Specialist",
-      "company": "Global Media House",
-      "location": "Surat, India",
-      "salary": "₹5L - ₹7L",
-      "match": 88,
-      "type": "Contract",
-      "logo": Icons.publish,
-      "logoColor": Color(0xFFEF4444),
-      "postedTime": "5 days ago",
-      "applicants": "18 applicants",
-      "isRemote": false,
-      "skills": ["Play Store", "App Store", "CI/CD"],
-      "description": "Handle end-to-end app publishing and deployment processes.",
-    },
-    {
-      "title": "Android (Kotlin) Engineer",
-      "company": "Fintech Pro",
-      "location": "Remote",
-      "salary": "₹15L - ₹20L",
-      "match": 82,
-      "type": "Full-time",
-      "logo": Icons.android,
-      "logoColor": Color(0xFF3DDC84),
-      "postedTime": "1 week ago",
-      "applicants": "45 applicants",
-      "isRemote": true,
-      "skills": ["Kotlin", "MVVM", "Jetpack Compose"],
-      "description": "Build scalable financial applications with modern Android architecture.",
-    },
-    {
-      "title": "Web Deployment Specialist",
-      "company": "Netlyf Systems",
-      "location": "Bangalore",
-      "salary": "₹10L - ₹14L",
-      "match": 75,
-      "type": "Full-time",
-      "logo": Icons.cloud_upload,
-      "logoColor": Color(0xFF8B5CF6),
-      "postedTime": "3 days ago",
-      "applicants": "32 applicants",
-      "isRemote": false,
-      "skills": ["Docker", "Kubernetes", "AWS"],
-      "description": "Manage cloud infrastructure and deployment pipelines.",
-    },
-  ];
+  final List<JobListing> jobs = opportunityJobs;
 
   @override
   void initState() {
@@ -99,11 +40,11 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
     super.dispose();
   }
 
-  List<Map<String, dynamic>> getFilteredJobs() {
+  List<JobListing> getFilteredJobs() {
     if (selectedFilter == "All") return jobs;
-    if (selectedFilter == "Remote") return jobs.where((j) => j["isRemote"] == true).toList();
-    if (selectedFilter == "High Match") return jobs.where((j) => j["match"] >= 85).toList();
-    return jobs.where((j) => j["type"] == selectedFilter).toList();
+    if (selectedFilter == "Remote") return jobs.where((j) => j.isRemote).toList();
+    if (selectedFilter == "High Match") return jobs.where((j) => j.match >= 85).toList();
+    return jobs.where((j) => j.type == selectedFilter).toList();
   }
 
   @override
@@ -219,7 +160,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                           setState(() => selectedFilter = filter);
                         },
                         backgroundColor: Colors.white,
-                        selectedColor: const Color(0xFF0A66C2).withOpacity(0.1),
+                        selectedColor: const Color(0xFF0A66C2).withValues(alpha: 0.1),
                         labelStyle: TextStyle(
                           color: isSelected ? const Color(0xFF0A66C2) : const Color(0xFF666666),
                           fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
@@ -266,9 +207,9 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
     );
   }
 
-  Widget _buildLinkedInJobCard(Map<String, dynamic> job, int index) {
+  Widget _buildLinkedInJobCard(JobListing job, int index) {
     final isSaved = savedJobs.contains(index);
-    final matchPercentage = job["match"] as int;
+    final matchPercentage = job.match;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -296,12 +237,12 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                       width: 56,
                       height: 56,
                       decoration: BoxDecoration(
-                        color: (job["logoColor"] as Color).withOpacity(0.1),
+                        color: job.logoColor.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Icon(
-                        job["logo"] as IconData,
-                        color: job["logoColor"] as Color,
+                        job.logo,
+                        color: job.logoColor,
                         size: 28,
                       ),
                     ),
@@ -312,7 +253,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            job["title"] as String,
+                            job.title,
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -322,7 +263,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            job["company"] as String,
+                            job.company,
                             style: const TextStyle(
                               fontSize: 14,
                               color: Color(0xFF000000),
@@ -331,7 +272,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            job["location"] as String,
+                            job.location,
                             style: const TextStyle(
                               fontSize: 13,
                               color: Color(0xFF666666),
@@ -340,11 +281,11 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                           const SizedBox(height: 6),
                           Row(
                             children: [
-                              if (job["isRemote"] == true)
+                              if (job.isRemote)
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF057642).withOpacity(0.1),
+                                    color: const Color(0xFF057642).withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: Row(
@@ -371,11 +312,11 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF666666).withOpacity(0.1),
+                                  color: const Color(0xFF666666).withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
-                                  job["type"] as String,
+                                  job.type,
                                   style: const TextStyle(
                                     fontSize: 11,
                                     color: Color(0xFF666666),
@@ -455,7 +396,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
-                  children: (job["skills"] as List<String>).map((skill) {
+                  children: job.skills.map((skill) {
                     return Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(
@@ -486,7 +427,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      job["salary"] as String,
+                      job.salary,
                       style: const TextStyle(
                         fontSize: 13,
                         color: Color(0xFF000000),
@@ -501,7 +442,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      job["postedTime"] as String,
+                      job.postedTime,
                       style: const TextStyle(
                         fontSize: 12,
                         color: Color(0xFF666666),
@@ -530,7 +471,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      job["applicants"] as String,
+                      job.applicants,
                       style: const TextStyle(
                         fontSize: 12,
                         color: Color(0xFF666666),
@@ -570,7 +511,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text('Application started for ${job["title"]}'),
+                              content: Text('Application started for ${job.title}'),
                               backgroundColor: const Color(0xFF057642),
                               behavior: SnackBarBehavior.floating,
                             ),
@@ -604,7 +545,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
     );
   }
 
-  void _showJobDetails(Map<String, dynamic> job, int index) {
+  void _showJobDetails(JobListing job, int index) {
     final isSaved = savedJobs.contains(index);
 
     showModalBottomSheet(
@@ -647,12 +588,12 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                             width: 64,
                             height: 64,
                             decoration: BoxDecoration(
-                              color: (job["logoColor"] as Color).withOpacity(0.1),
+                              color: job.logoColor.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Icon(
-                              job["logo"] as IconData,
-                              color: job["logoColor"] as Color,
+                              job.logo,
+                              color: job.logoColor,
                               size: 32,
                             ),
                           ),
@@ -662,7 +603,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  job["title"] as String,
+                                  job.title,
                                   style: const TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w600,
@@ -671,7 +612,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  job["company"] as String,
+                                  job.company,
                                   style: const TextStyle(
                                     fontSize: 16,
                                     color: Color(0xFF666666),
@@ -702,11 +643,11 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                       const SizedBox(height: 20),
 
                       // Job Details
-                      _buildDetailRow(Icons.location_on, job["location"] as String),
-                      _buildDetailRow(Icons.work_outline, job["type"] as String),
-                      _buildDetailRow(Icons.attach_money, job["salary"] as String),
-                      _buildDetailRow(Icons.schedule, "Posted ${job["postedTime"]}"),
-                      _buildDetailRow(Icons.people_outline, job["applicants"] as String),
+                      _buildDetailRow(Icons.location_on, job.location),
+                      _buildDetailRow(Icons.work_outline, job.type),
+                      _buildDetailRow(Icons.attach_money, job.salary),
+                      _buildDetailRow(Icons.schedule, "Posted ${job.postedTime}"),
+                      _buildDetailRow(Icons.people_outline, job.applicants),
 
                       const SizedBox(height: 24),
                       const Divider(),
@@ -723,7 +664,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        job["description"] as String,
+                        job.description,
                         style: const TextStyle(
                           fontSize: 15,
                           color: Color(0xFF000000),
@@ -746,14 +687,14 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
-                        children: (job["skills"] as List<String>).map((skill) {
+                        children: job.skills.map((skill) {
                           return Container(
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF0A66C2).withOpacity(0.1),
+                              color: const Color(0xFF0A66C2).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                color: const Color(0xFF0A66C2).withOpacity(0.3),
+                                color: const Color(0xFF0A66C2).withValues(alpha: 0.3),
                               ),
                             ),
                             child: Text(
@@ -779,7 +720,7 @@ class _FindOpportunitiesScreenState extends State<FindOpportunitiesScreen> with 
                             Navigator.pop(context);
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('Application submitted for ${job["title"]}'),
+                                content: Text('Application submitted for ${job.title}'),
                                 backgroundColor: const Color(0xFF057642),
                                 behavior: SnackBarBehavior.floating,
                               ),

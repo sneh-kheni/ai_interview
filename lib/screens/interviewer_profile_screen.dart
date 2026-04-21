@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 
 class InterviewerProfileScreen extends StatelessWidget {
   final Map<String, dynamic> interviewer;
@@ -51,7 +52,7 @@ class InterviewerProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FE),
+      backgroundColor: AppColors.surfaceVariant,
       appBar: AppBar(
         title: const Text(
           "Your Interviewer",
@@ -72,7 +73,7 @@ class InterviewerProfileScreen extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                  colors: [AppColors.primary, AppColors.secondary],
                 ),
               ),
               child: Column(
@@ -86,7 +87,7 @@ class InterviewerProfileScreen extends StatelessWidget {
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.2),
+                          color: Colors.black.withValues(alpha: 0.2),
                           blurRadius: 20,
                           offset: const Offset(0, 4),
                         ),
@@ -121,7 +122,7 @@ class InterviewerProfileScreen extends StatelessWidget {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -177,7 +178,7 @@ class InterviewerProfileScreen extends StatelessWidget {
                           interviewer['experience'] ?? 'N/A',
                           'Experience',
                           Icons.work_outline,
-                          const Color(0xFF6366F1),
+                          AppColors.primary,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -186,7 +187,7 @@ class InterviewerProfileScreen extends StatelessWidget {
                           '${interviewer['interviewsConducted'] ?? 0}+',
                           'Interviews',
                           Icons.videocam_rounded,
-                          const Color(0xFF10B981),
+                          AppColors.success,
                         ),
                       ),
                     ],
@@ -197,12 +198,12 @@ class InterviewerProfileScreen extends StatelessWidget {
                   _buildSectionCard(
                     'Domain Expertise',
                     Icons.business_center,
-                    const Color(0xFFEC4899),
+                    AppColors.accentPink,
                     child: Text(
                       interviewer['domain'] ?? 'Not specified',
                       style: const TextStyle(
                         fontSize: 15,
-                        color: Color(0xFF1F2937),
+                        color: AppColors.textPrimary,
                         height: 1.5,
                       ),
                     ),
@@ -213,7 +214,7 @@ class InterviewerProfileScreen extends StatelessWidget {
                   _buildSectionCard(
                     'Worked At',
                     Icons.business_rounded,
-                    const Color(0xFFF59E0B),
+                    AppColors.warning,
                     child: Wrap(
                       spacing: 8,
                       runSpacing: 8,
@@ -230,7 +231,7 @@ class InterviewerProfileScreen extends StatelessWidget {
                     _buildSectionCard(
                       'Specializations',
                       Icons.auto_awesome,
-                      const Color(0xFF8B5CF6),
+                      AppColors.secondary,
                       child: Wrap(
                         spacing: 8,
                         runSpacing: 8,
@@ -247,13 +248,13 @@ class InterviewerProfileScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          const Color(0xFF10B981).withOpacity(0.1),
-                          const Color(0xFF059669).withOpacity(0.1),
+                          AppColors.success.withValues(alpha: 0.1),
+                          AppColors.accentGreenEnd.withValues(alpha: 0.1),
                         ],
                       ),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: const Color(0xFF10B981).withOpacity(0.3),
+                        color: AppColors.success.withValues(alpha: 0.3),
                       ),
                     ),
                     child: Row(
@@ -261,7 +262,7 @@ class InterviewerProfileScreen extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF10B981),
+                            color: AppColors.success,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: const Icon(
@@ -280,7 +281,7 @@ class InterviewerProfileScreen extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF1F2937),
+                                  color: AppColors.textPrimary,
                                 ),
                               ),
                               SizedBox(height: 4),
@@ -309,7 +310,7 @@ class InterviewerProfileScreen extends StatelessWidget {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 10,
               offset: const Offset(0, -5),
             ),
@@ -319,7 +320,7 @@ class InterviewerProfileScreen extends StatelessWidget {
           child: ElevatedButton(
             onPressed: () => Navigator.pop(context),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF6366F1),
+              backgroundColor: AppColors.primary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -347,7 +348,7 @@ class InterviewerProfileScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
           ),
         ],
@@ -357,7 +358,7 @@ class InterviewerProfileScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: color, size: 24),
@@ -368,7 +369,7 @@ class InterviewerProfileScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF1F2937),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 4),
@@ -393,7 +394,7 @@ class InterviewerProfileScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
           ),
         ],
@@ -406,7 +407,7 @@ class InterviewerProfileScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(icon, color: color, size: 20),
@@ -417,7 +418,7 @@ class InterviewerProfileScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
+                  color: AppColors.textPrimary,
                 ),
               ),
             ],
@@ -433,10 +434,10 @@ class InterviewerProfileScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFF6366F1).withOpacity(0.1),
+        color: AppColors.primary.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: const Color(0xFF6366F1).withOpacity(0.3),
+          color: AppColors.primary.withValues(alpha: 0.3),
         ),
       ),
       child: Text(
@@ -444,7 +445,7 @@ class InterviewerProfileScreen extends StatelessWidget {
         style: const TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF6366F1),
+          color: AppColors.primary,
         ),
       ),
     );
@@ -456,8 +457,8 @@ class InterviewerProfileScreen extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFF8B5CF6).withOpacity(0.1),
-            const Color(0xFF6366F1).withOpacity(0.1),
+            AppColors.secondary.withValues(alpha: 0.1),
+            AppColors.primary.withValues(alpha: 0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(8),
@@ -467,7 +468,7 @@ class InterviewerProfileScreen extends StatelessWidget {
         style: const TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF6366F1),
+          color: AppColors.primary,
         ),
       ),
     );

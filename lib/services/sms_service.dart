@@ -1,12 +1,13 @@
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class SmsService {
-  // Using MSG91 as an example - you can replace with your preferred SMS gateway
-  // For production, store these in environment variables or secure config
-  static const String _apiKey = "YOUR_MSG91_API_KEY"; // Replace with your API key
-  static const String _senderId = "AIINTR"; // Your sender ID
-  static const String _templateId = "YOUR_TEMPLATE_ID"; // Your template ID
+  // Load from .env file — never hardcode API keys in source
+  static String get _apiKey => dotenv.env['MSG91_API_KEY'] ?? '';
+  static String get _senderId => dotenv.env['MSG91_SENDER_ID'] ?? 'AIINTR';
+  static String get _templateId => dotenv.env['MSG91_TEMPLATE_ID'] ?? '';
 
   /// Send SMS to interviewer when a booking is made
   static Future<bool> sendInterviewerNotification({
@@ -20,22 +21,6 @@ class SmsService {
     try {
       // Clean phone number (remove spaces, dashes, etc.)
       String cleanPhone = interviewerPhone.replaceAll(RegExp(r'[^0-9+]'), '');
-
-      // Message for interviewer
-      String message = """
-Hello $interviewerName,
-
-New Interview Booking! 🎯
-
-Interviewee: $intervieweeName
-Date: $interviewDate
-Time: $interviewTime
-Booking ID: $bookingId
-
-Login to your dashboard for more details.
-
-- AI Interview Prep
-""";
 
       // Send via MSG91 (example implementation)
       final response = await http.post(
@@ -57,14 +42,14 @@ Login to your dashboard for more details.
       );
 
       if (response.statusCode == 200) {
-        print('SMS sent successfully to interviewer: $interviewerPhone');
+        debugPrint('SMS sent successfully to interviewer: $interviewerPhone');
         return true;
       } else {
-        print('Failed to send SMS: ${response.statusCode} - ${response.body}');
+        debugPrint('Failed to send SMS: ${response.statusCode} - ${response.body}');
         return false;
       }
     } catch (e) {
-      print('Error sending SMS to interviewer: $e');
+      debugPrint('Error sending SMS to interviewer: $e');
       return false;
     }
   }
@@ -81,23 +66,6 @@ Login to your dashboard for more details.
   }) async {
     try {
       String cleanPhone = intervieweePhone.replaceAll(RegExp(r'[^0-9+]'), '');
-
-      String message = """
-Hello $intervieweeName,
-
-Your interview is confirmed! ✅
-
-Interviewer: $interviewerName
-Date: $interviewDate
-Time: $interviewTime
-Booking ID: $bookingId
-
-Meeting Link: $meetingLink
-
-Join 5 minutes early. Good luck!
-
-- AI Interview Prep
-""";
 
       final response = await http.post(
         Uri.parse('https://api.msg91.com/api/v5/flow/'),
@@ -119,14 +87,14 @@ Join 5 minutes early. Good luck!
       );
 
       if (response.statusCode == 200) {
-        print('SMS sent successfully to interviewee: $intervieweePhone');
+        debugPrint('SMS sent successfully to interviewee: $intervieweePhone');
         return true;
       } else {
-        print('Failed to send SMS: ${response.statusCode}');
+        debugPrint('Failed to send SMS: ${response.statusCode}');
         return false;
       }
     } catch (e) {
-      print('Error sending SMS to interviewee: $e');
+      debugPrint('Error sending SMS to interviewee: $e');
       return false;
     }
   }
@@ -156,7 +124,7 @@ Join 5 minutes early. Good luck!
 
       return response.statusCode == 201;
     } catch (e) {
-      print('Error sending via Twilio: $e');
+      debugPrint('Error sending via Twilio: $e');
       return false;
     }
   }
@@ -168,9 +136,9 @@ Join 5 minutes early. Good luck!
     required String title,
     required String body,
   }) async {
-    // TODO: Implement FCM notification
+    // FCM notification implementation planned
     // This would send a push notification to the user's device
-    print('Push notification sent to user: $userId');
+    debugPrint('Push notification sent to user: $userId');
     return true;
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 
 class RateInterviewerScreen extends StatefulWidget {
   final String interviewerName;
@@ -32,7 +33,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
 
     setState(() => _isSubmitting = true);
 
-    // TODO: Submit rating to backend
+    // Rating backend submission planned
     await Future.delayed(const Duration(seconds: 1));
 
     if (mounted) {
@@ -41,7 +42,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("Thank you for your feedback!"),
-          backgroundColor: Color(0xFF10B981),
+          backgroundColor: AppColors.success,
         ),
       );
     }
@@ -50,7 +51,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FE),
+      backgroundColor: AppColors.surfaceVariant,
       appBar: AppBar(
         title: const Text(
           "Rate Your Interview",
@@ -71,7 +72,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                  colors: [AppColors.primary, AppColors.secondary],
                 ),
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -80,7 +81,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -119,7 +120,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 20,
                   ),
                 ],
@@ -132,7 +133,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1F2937),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -157,7 +158,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                               index < _rating ? Icons.star : Icons.star_border,
                               size: 48,
                               color: index < _rating
-                                  ? const Color(0xFFF59E0B)
+                                  ? AppColors.warning
                                   : Colors.grey.shade300,
                             ),
                           ),
@@ -173,7 +174,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF6366F1),
+                          color: AppColors.primary,
                         ),
                       ),
                     ),
@@ -191,7 +192,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 20,
                     ),
                   ],
@@ -204,7 +205,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -231,7 +232,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 20,
                     ),
                   ],
@@ -244,7 +245,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -272,7 +273,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 20,
                   ),
                 ],
@@ -282,14 +283,14 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.comment, color: Color(0xFF6366F1), size: 20),
+                      Icon(Icons.comment, color: AppColors.primary, size: 20),
                       SizedBox(width: 8),
                       Text(
                         "Additional Comments (Optional)",
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1F2937),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
@@ -302,7 +303,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
                       hintText: "Share your thoughts about the interview session...",
                       hintStyle: TextStyle(color: Colors.grey.shade400),
                       filled: true,
-                      fillColor: const Color(0xFFF8F9FE),
+                      fillColor: AppColors.surfaceVariant,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide.none,
@@ -318,19 +319,19 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF6366F1).withOpacity(0.1),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.info_outline, color: Color(0xFF6366F1), size: 20),
+                  Icon(Icons.info_outline, color: AppColors.primary, size: 20),
                   SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       "Your feedback is confidential and helps us improve",
                       style: TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF6366F1),
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
@@ -346,8 +347,8 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
               child: ElevatedButton(
                 onPressed: _isSubmitting ? null : _submitRating,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF6366F1),
-                  disabledBackgroundColor: const Color(0xFF6366F1).withOpacity(0.6),
+                  backgroundColor: AppColors.primary,
+                  disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.6),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),
@@ -414,7 +415,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8F9FE),
+        color: AppColors.surfaceVariant,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.grey.shade200),
       ),
@@ -422,7 +423,7 @@ class _RateInterviewerScreenState extends State<RateInterviewerScreen> {
         text,
         style: const TextStyle(
           fontSize: 13,
-          color: Color(0xFF1F2937),
+          color: AppColors.textPrimary,
         ),
       ),
     );

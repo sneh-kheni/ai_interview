@@ -1,0 +1,5 @@
+{
+  "java.import.gradle.enabled": false,
+  "java.project.sourcePaths": [],
+  "java.server.launchMode": "LightWeight"
+}

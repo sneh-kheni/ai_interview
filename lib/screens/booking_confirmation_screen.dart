@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'package:flutter/services.dart';
 
 class BookingConfirmationScreen extends StatelessWidget {
@@ -26,7 +27,7 @@ class BookingConfirmationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FE),
+      backgroundColor: AppColors.surfaceVariant,
       appBar: AppBar(
         title: const Text(
           "Booking Confirmed",
@@ -48,12 +49,12 @@ class BookingConfirmationScreen extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withOpacity(0.1),
+                  color: AppColors.success.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.check_circle,
-                  color: Color(0xFF10B981),
+                  color: AppColors.success,
                   size: 80,
                 ),
               ),
@@ -69,7 +70,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1F2937),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   SizedBox(height: 8),
@@ -90,7 +91,7 @@ class BookingConfirmationScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFF6366F1).withOpacity(0.1),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
@@ -108,7 +109,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF6366F1),
+                      color: AppColors.primary,
                     ),
                   ),
                 ],
@@ -124,7 +125,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 20,
                   ),
                 ],
@@ -134,14 +135,14 @@ class BookingConfirmationScreen extends StatelessWidget {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.schedule, color: Color(0xFF6366F1), size: 24),
+                      Icon(Icons.schedule, color: AppColors.primary, size: 24),
                       SizedBox(width: 12),
                       Text(
                         "Interview Schedule",
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1F2937),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
@@ -181,13 +182,13 @@ class BookingConfirmationScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF6366F1).withOpacity(0.1),
-                    const Color(0xFF8B5CF6).withOpacity(0.1),
+                    AppColors.primary.withValues(alpha: 0.1),
+                    AppColors.secondary.withValues(alpha: 0.1),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: const Color(0xFF6366F1).withOpacity(0.3),
+                  color: AppColors.primary.withValues(alpha: 0.3),
                 ),
               ),
               child: Column(
@@ -195,14 +196,14 @@ class BookingConfirmationScreen extends StatelessWidget {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.videocam, color: Color(0xFF6366F1), size: 24),
+                      Icon(Icons.videocam, color: AppColors.primary, size: 24),
                       SizedBox(width: 12),
                       Text(
                         "Meeting Link",
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1F2937),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
@@ -221,13 +222,13 @@ class BookingConfirmationScreen extends StatelessWidget {
                             meetingLink,
                             style: const TextStyle(
                               fontSize: 14,
-                              color: Color(0xFF6366F1),
+                              color: AppColors.primary,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.copy, color: Color(0xFF6366F1)),
+                          icon: const Icon(Icons.copy, color: AppColors.primary),
                           onPressed: () {
                             Clipboard.setData(ClipboardData(text: meetingLink));
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -262,7 +263,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 20,
                   ),
                 ],
@@ -272,14 +273,14 @@ class BookingConfirmationScreen extends StatelessWidget {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.checklist, color: Color(0xFFF59E0B), size: 24),
+                      Icon(Icons.checklist, color: AppColors.warning, size: 24),
                       SizedBox(width: 12),
                       Text(
                         "What to Prepare",
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1F2937),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
@@ -304,7 +305,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 20,
                   ),
                 ],
@@ -314,14 +315,14 @@ class BookingConfirmationScreen extends StatelessWidget {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.support_agent, color: Color(0xFF10B981), size: 24),
+                      Icon(Icons.support_agent, color: AppColors.success, size: 24),
                       SizedBox(width: 12),
                       Text(
                         "Need Help?",
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1F2937),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
@@ -343,7 +344,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                           Icons.email,
                           "Email",
                           "support@aiinterviewprep.com",
-                          const Color(0xFF6366F1),
+                          AppColors.primary,
                               () {
                             // Open email app
                           },
@@ -355,7 +356,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                           Icons.chat,
                           "WhatsApp",
                           "+91 98765 43210",
-                          const Color(0xFF10B981),
+                          AppColors.success,
                               () {
                             // Open WhatsApp
                           },
@@ -377,7 +378,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                   Navigator.of(context).popUntil((route) => route.isFirst);
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF6366F1),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),
@@ -406,10 +407,10 @@ class BookingConfirmationScreen extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFF6366F1).withOpacity(0.1),
+            color: AppColors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, color: const Color(0xFF6366F1), size: 20),
+          child: Icon(icon, color: AppColors.primary, size: 20),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -429,7 +430,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF1F2937),
+                  color: AppColors.textPrimary,
                 ),
               ),
             ],
@@ -449,7 +450,7 @@ class BookingConfirmationScreen extends StatelessWidget {
             margin: const EdgeInsets.only(top: 3),
             padding: const EdgeInsets.all(2),
             decoration: const BoxDecoration(
-              color: Color(0xFF10B981),
+              color: AppColors.success,
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -464,7 +465,7 @@ class BookingConfirmationScreen extends StatelessWidget {
               text,
               style: const TextStyle(
                 fontSize: 14,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
                 height: 1.5,
               ),
             ),
@@ -486,7 +487,7 @@ class BookingConfirmationScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(

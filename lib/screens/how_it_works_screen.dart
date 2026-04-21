@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'book_interview_screen.dart';
 
 class HowItWorksScreen extends StatelessWidget {
@@ -7,7 +8,7 @@ class HowItWorksScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FE),
+      backgroundColor: AppColors.surfaceVariant,
       appBar: AppBar(
         title: const Text(
           "How the Interview Works",
@@ -33,7 +34,7 @@ class HowItWorksScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
@@ -54,7 +55,7 @@ class HowItWorksScreen extends StatelessWidget {
               duration: "2–3 minutes",
               description: "Brief introduction to break the ice and understand your background. The interviewer will make you feel comfortable before diving into questions.",
               icon: Icons.handshake_rounded,
-              color: const Color(0xFF6366F1),
+              color: AppColors.primary,
             ),
             const SizedBox(height: 20),
 
@@ -65,7 +66,7 @@ class HowItWorksScreen extends StatelessWidget {
               duration: "30 minutes",
               description: "Experience a genuine interview with questions tailored to your target role. The interviewer will assess your technical skills, problem-solving ability, and communication style.",
               icon: Icons.quiz_rounded,
-              color: const Color(0xFFEC4899),
+              color: AppColors.accentPink,
               highlights: [
                 "Technical & behavioral questions",
                 "Role-specific scenarios",
@@ -81,7 +82,7 @@ class HowItWorksScreen extends StatelessWidget {
               duration: "15 minutes",
               description: "Receive detailed, honest feedback on your performance. Learn what you did well and what needs improvement to ace your real interview.",
               icon: Icons.feedback_rounded,
-              color: const Color(0xFF10B981),
+              color: AppColors.success,
               highlights: [
                 "Strengths & weaknesses analysis",
                 "Actionable improvement tips",
@@ -96,13 +97,13 @@ class HowItWorksScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF6366F1).withOpacity(0.1),
-                    const Color(0xFF8B5CF6).withOpacity(0.1),
+                    AppColors.primary.withValues(alpha: 0.1),
+                    AppColors.secondary.withValues(alpha: 0.1),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: const Color(0xFF6366F1).withOpacity(0.3),
+                  color: AppColors.primary.withValues(alpha: 0.3),
                 ),
               ),
               child: Column(
@@ -113,7 +114,7 @@ class HowItWorksScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF6366F1),
+                          color: AppColors.primary,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(
@@ -128,7 +129,7 @@ class HowItWorksScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1F2937),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
@@ -152,7 +153,7 @@ class HowItWorksScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 20,
                     offset: const Offset(0, 4),
                   ),
@@ -179,7 +180,7 @@ class HowItWorksScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF1F2937),
+                              color: AppColors.textPrimary,
                             ),
                           ),
                         ],
@@ -191,7 +192,7 @@ class HowItWorksScreen extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
-                            colors: [Color(0xFF10B981), Color(0xFF059669)],
+                            colors: [AppColors.success, AppColors.accentGreenEnd],
                           ),
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -221,7 +222,7 @@ class HowItWorksScreen extends StatelessWidget {
                         );
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF6366F1),
+                        backgroundColor: AppColors.primary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
@@ -271,7 +272,7 @@ class HowItWorksScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
@@ -323,7 +324,7 @@ class HowItWorksScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -340,7 +341,7 @@ class HowItWorksScreen extends StatelessWidget {
                 height: 48,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [color, color.withOpacity(0.7)],
+                    colors: [color, color.withValues(alpha: 0.7)],
                   ),
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -365,7 +366,7 @@ class HowItWorksScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -389,7 +390,7 @@ class HowItWorksScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(icon, color: color, size: 24),
@@ -450,7 +451,7 @@ class HowItWorksScreen extends StatelessWidget {
             margin: const EdgeInsets.only(top: 3),
             padding: const EdgeInsets.all(2),
             decoration: const BoxDecoration(
-              color: Color(0xFF10B981),
+              color: AppColors.success,
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -465,7 +466,7 @@ class HowItWorksScreen extends StatelessWidget {
               text,
               style: const TextStyle(
                 fontSize: 14,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
                 height: 1.5,
               ),
             ),

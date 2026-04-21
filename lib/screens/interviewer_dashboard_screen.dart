@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import '../data/interviewer_data.dart';
+import '../services/auth_service.dart';
+import '../models/interview.dart';
+import '../theme/app_colors.dart';
 
 class InterviewerDashboardScreen extends StatefulWidget {
   const InterviewerDashboardScreen({super.key});
@@ -9,61 +12,15 @@ class InterviewerDashboardScreen extends StatefulWidget {
 }
 
 class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen> {
-  final User? user = FirebaseAuth.instance.currentUser;
+  final user = AuthService().currentUser;
 
-  // Dummy interview data
-  final List<Map<String, dynamic>> upcomingInterviews = [
-    {
-      'id': '1',
-      'intervieweeName': 'Sneha Patel',
-      'phone': '+91 98765 43210',
-      'date': '10 Feb 2026',
-      'time': '05:00 PM - 08:00 PM',
-      'role': 'Software Engineer',
-      'experience': '3-5 years',
-      'status': 'upcoming',
-    },
-    {
-      'id': '2',
-      'intervieweeName': 'Rahul Sharma',
-      'phone': '+91 98765 43211',
-      'date': '12 Feb 2026',
-      'time': '02:00 PM - 05:00 PM',
-      'role': 'Product Manager',
-      'experience': '5+ years',
-      'status': 'upcoming',
-    },
-  ];
-
-  final List<Map<String, dynamic>> completedInterviews = [
-    {
-      'id': '3',
-      'intervieweeName': 'Amit Kumar',
-      'phone': '+91 98765 43212',
-      'date': '5 Feb 2026',
-      'time': '09:00 AM - 12:00 PM',
-      'role': 'Data Scientist',
-      'experience': '1-2 years',
-      'status': 'completed',
-      'rating': 5,
-    },
-    {
-      'id': '4',
-      'intervieweeName': 'Priya Singh',
-      'phone': '+91 98765 43213',
-      'date': '3 Feb 2026',
-      'time': '05:00 PM - 08:00 PM',
-      'role': 'UI/UX Designer',
-      'experience': 'Entry Level',
-      'status': 'completed',
-      'rating': 4,
-    },
-  ];
+  final List<Interview> upcomingInterviews = sampleUpcomingInterviews;
+  final List<Interview> completedInterviews = sampleCompletedInterviews;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
@@ -75,7 +32,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                    colors: [AppColors.primary, AppColors.secondary],
                   ),
                 ),
                 child: Padding(
@@ -110,7 +67,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
+                              color: Colors.white.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: const Icon(Icons.person, color: Colors.white, size: 24),
@@ -163,12 +120,12 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF6366F1).withOpacity(0.1),
+                        color: AppColors.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
                         Icons.calendar_today,
-                        color: Color(0xFF6366F1),
+                        color: AppColors.primary,
                         size: 20,
                       ),
                     ),
@@ -178,14 +135,14 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const Spacer(),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF6366F1),
+                        color: AppColors.primary,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
@@ -211,7 +168,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                 delegate: SliverChildBuilderDelegate(
                       (context, index) {
                     final interview = upcomingInterviews[index];
-                    return _buildInterviewCard(interview, isUpcoming: true);
+                    return _buildUpcomingCard(interview);
                   },
                   childCount: upcomingInterviews.length,
                 ),
@@ -229,12 +186,12 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF10B981).withOpacity(0.1),
+                        color: AppColors.success.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
                         Icons.check_circle,
-                        color: Color(0xFF10B981),
+                        color: AppColors.success,
                         size: 20,
                       ),
                     ),
@@ -244,7 +201,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
@@ -261,7 +218,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                 delegate: SliverChildBuilderDelegate(
                       (context, index) {
                     final interview = completedInterviews[index];
-                    return _buildInterviewCard(interview, isUpcoming: false);
+                    return _buildCompletedCard(interview);
                   },
                   childCount: completedInterviews.length,
                 ),
@@ -279,7 +236,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.2),
+        color: Colors.white.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -306,201 +263,208 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
     );
   }
 
-  Widget _buildInterviewCard(Map<String, dynamic> interview, {required bool isUpcoming}) {
+  Widget _buildUpcomingCard(Interview interview) {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 20,
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header Row
           Row(
             children: [
               CircleAvatar(
-                radius: 25,
-                backgroundColor: const Color(0xFF6366F1).withOpacity(0.1),
+                backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                 child: Text(
-                  interview['intervieweeName'].toString().substring(0, 1).toUpperCase(),
+                  interview.intervieweeName[0],
                   style: const TextStyle(
-                    color: Color(0xFF6366F1),
+                    color: AppColors.primary,
                     fontWeight: FontWeight.bold,
-                    fontSize: 20,
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      interview['intervieweeName'],
+                      interview.intervieweeName,
                       style: const TextStyle(
-                        fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        fontSize: 16,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        const Icon(Icons.phone, size: 14, color: Colors.grey),
-                        const SizedBox(width: 4),
-                        Text(
-                          interview['phone'],
-                          style: const TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
+                    Text(
+                      interview.role,
+                      style: TextStyle(
+                        color: Colors.grey.shade600,
+                        fontSize: 14,
+                      ),
                     ),
                   ],
                 ),
               ),
-              if (!isUpcoming && interview['rating'] != null)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF59E0B).withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.star, size: 16, color: Color(0xFFF59E0B)),
-                      const SizedBox(width: 4),
-                      Text(
-                        "${interview['rating']}",
-                        style: const TextStyle(
-                          color: Color(0xFFF59E0B),
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.orange.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Text(
+                  'Upcoming',
+                  style: TextStyle(
+                    color: Colors.orange,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
+              ),
             ],
           ),
           const SizedBox(height: 16),
-          const Divider(height: 1),
+          Row(
+            children: [
+              const Icon(Icons.calendar_today, size: 16, color: Colors.grey),
+              const SizedBox(width: 8),
+              Text(
+                interview.date,
+                style: const TextStyle(fontSize: 14),
+              ),
+              const SizedBox(width: 16),
+              const Icon(Icons.access_time, size: 16, color: Colors.grey),
+              const SizedBox(width: 8),
+              Text(
+                interview.time,
+                style: const TextStyle(fontSize: 14),
+              ),
+            ],
+          ),
           const SizedBox(height: 16),
-
-          // Details
           Row(
             children: [
               Expanded(
-                child: _buildInfoItem(
-                  Icons.calendar_today,
-                  interview['date'],
+                child: OutlinedButton(
+                  onPressed: () => _showContactOptions(context, interview),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text('Contact'),
                 ),
               ),
+              const SizedBox(width: 12),
               Expanded(
-                child: _buildInfoItem(
-                  Icons.access_time,
-                  interview['time'],
+                child: ElevatedButton(
+                  onPressed: () => _showMeetingDetails(context, interview),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text('Start'),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: _buildInfoItem(
-                  Icons.work_outline,
-                  interview['role'],
-                ),
-              ),
-              Expanded(
-                child: _buildInfoItem(
-                  Icons.timeline,
-                  interview['experience'],
-                ),
-              ),
-            ],
-          ),
-
-          if (isUpcoming) ...[
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () {
-                      // Call/WhatsApp functionality
-                      _showContactOptions(context, interview);
-                    },
-                    icon: const Icon(Icons.call, size: 18),
-                    label: const Text("Contact"),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF6366F1),
-                      side: const BorderSide(color: Color(0xFF6366F1)),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      // Join meeting
-                      _showMeetingDetails(context, interview);
-                    },
-                    icon: const Icon(Icons.videocam, size: 18),
-                    label: const Text("Details"),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF6366F1),
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
         ],
       ),
     );
   }
 
-  Widget _buildInfoItem(IconData icon, String text) {
-    return Row(
-      children: [
-        Icon(icon, size: 16, color: Colors.grey.shade600),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: 13,
-              color: Colors.grey.shade600,
-            ),
-            overflow: TextOverflow.ellipsis,
-          ),
+  Widget _buildCompletedCard(Interview interview) {
+    return InkWell(
+      onTap: () => _showMeetingDetails(context, interview),
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.grey.shade100),
         ),
-      ],
+        child: Row(
+          children: [
+            CircleAvatar(
+              backgroundColor: Colors.grey.shade100,
+              child: Text(
+                interview.intervieweeName[0],
+                style: TextStyle(
+                  color: Colors.grey.shade700,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    interview.intervieweeName,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
+                    ),
+                  ),
+                  Text(
+                    '${interview.role} • ${interview.date}',
+                    style: TextStyle(
+                      color: Colors.grey.shade600,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Row(
+                  children: List.generate(
+                    5,
+                    (index) => Icon(
+                      Icons.star,
+                      size: 14,
+                      color: index < (interview.rating ?? 0)
+                          ? Colors.amber
+                          : Colors.grey.shade300,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Feedback Given',
+                  style: TextStyle(
+                    color: AppColors.success,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 
-  void _showContactOptions(BuildContext context, Map<String, dynamic> interview) {
+
+  void _showContactOptions(BuildContext context, Interview interview) {
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -512,11 +476,11 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              "Contact ${interview['intervieweeName']}",
+              "Contact ${interview.intervieweeName}",
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 24),
@@ -524,19 +488,19 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withOpacity(0.1),
+                  color: AppColors.success.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.call, color: Color(0xFF10B981)),
+                child: const Icon(Icons.call, color: AppColors.success),
               ),
               title: const Text("Call"),
-              subtitle: Text(interview['phone']),
+              subtitle: Text(interview.phone),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () {
                 // Implement phone call
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Calling ${interview['phone']}...")),
+                  SnackBar(content: Text("Calling ${interview.phone}...")),
                 );
               },
             ),
@@ -545,19 +509,19 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withOpacity(0.1),
+                  color: AppColors.success.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.chat, color: Color(0xFF10B981)),
+                child: const Icon(Icons.chat, color: AppColors.success),
               ),
               title: const Text("WhatsApp"),
-              subtitle: Text(interview['phone']),
+              subtitle: Text(interview.phone),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () {
                 // Implement WhatsApp
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Opening WhatsApp for ${interview['phone']}...")),
+                  SnackBar(content: Text("Opening WhatsApp for ${interview.phone}...")),
                 );
               },
             ),
@@ -567,7 +531,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
     );
   }
 
-  void _showMeetingDetails(BuildContext context, Map<String, dynamic> interview) {
+  void _showMeetingDetails(BuildContext context, Interview interview) {
     showDialog(
       context: context,
       builder: (context) => Dialog(
@@ -583,21 +547,21 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
+                  color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 20),
-              _buildDetailRow("Interviewee", interview['intervieweeName']),
-              _buildDetailRow("Phone", interview['phone']),
-              _buildDetailRow("Date", interview['date']),
-              _buildDetailRow("Time", interview['time']),
-              _buildDetailRow("Role", interview['role']),
-              _buildDetailRow("Experience", interview['experience']),
+              _buildDetailRow("Interviewee", interview.intervieweeName),
+              _buildDetailRow("Phone", interview.phone),
+              _buildDetailRow("Date", interview.date),
+              _buildDetailRow("Time", interview.time),
+              _buildDetailRow("Role", interview.role),
+              _buildDetailRow("Experience", interview.experience),
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF6366F1).withOpacity(0.1),
+                  color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
@@ -616,7 +580,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                       "https://meet.google.com/abc-defg-hij",
                       style: TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF6366F1),
+                        color: AppColors.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -629,7 +593,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF6366F1),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -672,7 +636,7 @@ class _InterviewerDashboardScreenState extends State<InterviewerDashboardScreen>
               value,
               style: const TextStyle(
                 fontSize: 14,
-                color: Color(0xFF1F2937),
+                color: AppColors.textPrimary,
                 fontWeight: FontWeight.w600,
               ),
             ),

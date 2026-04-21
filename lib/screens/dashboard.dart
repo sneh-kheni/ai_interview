@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 import 'book_interview_screen.dart';
 import 'resume_analyzer.dart';
 import 'ai_practice.dart';
-import 'questions_library.dart';
 import 'find_opportunities.dart';
 import 'interview_tips.dart';
-import 'menu_screen.dart';
-import 'profile_setup_screen.dart';
 import 'how_it_works_screen.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'menu_screen.dart';
 import 'field_selection_screen.dart';
+import '../services/auth_service.dart';
+import '../theme/app_colors.dart';
+import '../widgets/feature_card.dart';
+import '../widgets/stat_item.dart';
+import '../widgets/resource_card.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -25,8 +27,8 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
   late Animation<Offset> _slideAnimation;
   int _currentIndex = 0;
 
-  // Get current user data
-  final User? user = FirebaseAuth.instance.currentUser;
+  // Get current user data via AuthService
+  final user = AuthService().currentUser;
 
   @override
   void initState() {
@@ -50,7 +52,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: FadeTransition(
           opacity: _fadeAnimation,
@@ -63,11 +65,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                 SliverToBoxAdapter(
                   child: Container(
                     decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                      ),
+                      gradient: AppColors.primaryGradient,
                     ),
                     child: Column(
                       children: [
@@ -120,40 +118,40 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                       childAspectRatio: 0.88,
                     ),
                     delegate: SliverChildListDelegate([
-                      _buildFeatureCard(
+                      FeatureCard(
                         title: "Book Mock",
                         subtitle: "Expert interviews",
                         icon: Icons.videocam_rounded,
-                        gradient: const LinearGradient(colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)]),
+                        gradient: AppColors.primaryGradient,
                         badge: "Live",
-                        badgeColor: const Color(0xFFEF4444),
+                        badgeColor: AppColors.error,
                         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const BookInterviewScreen())),
                       ),
-                      _buildFeatureCard(
+                      FeatureCard(
                         title: "AI Practice",
                         subtitle: "Real-time feedback",
                         icon: Icons.psychology_rounded,
-                        gradient: const LinearGradient(colors: [Color(0xFF06B6D4), Color(0xFF0EA5E9)]),
+                        gradient: AppColors.cyanGradient,
                         badge: "AI",
-                        badgeColor: const Color(0xFF10B981),
+                        badgeColor: AppColors.success,
                         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const AIPracticeScreen())),
                       ),
-                      _buildFeatureCard(
+                      FeatureCard(
                         title: "Questions",
                         subtitle: "Study authentic sets",
                         icon: Icons.quiz_rounded,
-                        gradient: const LinearGradient(colors: [Color(0xFFEC4899), Color(0xFFF43F5E)]),
+                        gradient: AppColors.pinkGradient,
                         badge: "Prep",
-                        badgeColor: const Color(0xFFF59E0B),
+                        badgeColor: AppColors.warning,
                         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const FieldSelectionScreen())),
                       ),
-                      _buildFeatureCard(
+                      FeatureCard(
                         title: "Resume",
                         subtitle: "ATS optimizer",
                         icon: Icons.description_rounded,
-                        gradient: const LinearGradient(colors: [Color(0xFF10B981), Color(0xFF059669)]),
+                        gradient: AppColors.successGradient,
                         badge: "New",
-                        badgeColor: const Color(0xFF8B5CF6),
+                        badgeColor: AppColors.secondary,
                         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const ResumeAnalyzerScreen())),
                       ),
                     ]),
@@ -171,13 +169,13 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                            color: AppColors.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Icon(Icons.school_rounded, color: Color(0xFF6366F1), size: 20),
+                          child: const Icon(Icons.school_rounded, color: AppColors.primary, size: 20),
                         ),
                         const SizedBox(width: 12),
-                        const Text("Learning Resources", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF1F2937))),
+                        const Text("Learning Resources", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                       ],
                     ),
                   ),
@@ -190,19 +188,19 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Column(
                       children: [
-                        _buildResourceCard(
-                          Icons.tips_and_updates_rounded,
-                          "Interview Tips",
-                          "Expert strategies to ace your interview",
-                          const Color(0xFFF59E0B),
+                        ResourceCard(
+                          icon: Icons.tips_and_updates_rounded,
+                          title: "Interview Tips",
+                          subtitle: "Expert strategies to ace your interview",
+                          color: AppColors.warning,
                           onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const InterviewTipsScreen())),
                         ),
                         const SizedBox(height: 12),
-                        _buildResourceCard(
-                          Icons.work_outline,
-                          "Find Opportunities",
-                          "Discover job openings matching your profile",
-                          const Color(0xFF8B5CF6),
+                        ResourceCard(
+                          icon: Icons.work_outline,
+                          title: "Find Opportunities",
+                          subtitle: "Discover job openings matching your profile",
+                          color: AppColors.secondary,
                           onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const FindOpportunitiesScreen())),
                         ),
                       ],
@@ -276,7 +274,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                      colors: [AppColors.primary, AppColors.secondary],
                     ),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -289,7 +287,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1F2937),
+                      color: AppColors.textPrimary,
                       height: 1.3,
                     ),
                   ),
@@ -302,7 +300,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8F9FE),
+                color: AppColors.surfaceVariant,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
@@ -319,10 +317,10 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                           Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                              color: AppColors.success.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Icon(Icons.currency_rupee, color: Color(0xFF10B981), size: 18),
+                            child: const Icon(Icons.currency_rupee, color: AppColors.success, size: 18),
                           ),
                           const SizedBox(width: 8),
                           const Text(
@@ -340,7 +338,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF10B981),
+                          color: AppColors.success,
                         ),
                       ),
                     ],
@@ -360,7 +358,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                   MaterialPageRoute(builder: (context) => const BookInterviewScreen()),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF6366F1),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -392,11 +390,11 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                   context,
                   MaterialPageRoute(builder: (context) => const HowItWorksScreen()),
                 ),
-                icon: const Icon(Icons.info_outline, size: 16, color: Color(0xFF6366F1)),
+                icon: const Icon(Icons.info_outline, size: 16, color: AppColors.primary),
                 label: const Text(
                   "How the interview works",
                   style: TextStyle(
-                    color: Color(0xFF6366F1),
+                    color: AppColors.primary,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
@@ -415,10 +413,10 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
         Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+            color: AppColors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, color: const Color(0xFF6366F1), size: 18),
+          child: Icon(icon, color: AppColors.primary, size: 18),
         ),
         const SizedBox(width: 12),
         Text(
@@ -426,7 +424,7 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
           style: const TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF1F2937),
+            color: AppColors.textPrimary,
           ),
         ),
         const SizedBox(width: 8),
@@ -458,32 +456,14 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
           )
         ],
       ),
-      child: Row(
+      child: const Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildStatItem("12", "Mocks", Icons.videocam, const Color(0xFF6366F1)),
-          _buildStatItem("78%", "Score", Icons.auto_awesome, const Color(0xFF10B981)),
-          _buildStatItem("156", "Questions", Icons.quiz, const Color(0xFFF59E0B)),
+          StatItem(value: "12", label: "Mocks", icon: Icons.videocam, color: AppColors.primary),
+          StatItem(value: "78%", label: "Score", icon: Icons.auto_awesome, color: AppColors.success),
+          StatItem(value: "156", label: "Questions", icon: Icons.quiz, color: AppColors.warning),
         ],
       ),
-    );
-  }
-
-  Widget _buildStatItem(String value, String label, IconData icon, Color color) {
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(icon, color: color, size: 24),
-        ),
-        const SizedBox(height: 10),
-        Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF1F2937))),
-        Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
-      ],
     );
   }
 
@@ -491,11 +471,11 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Quick Actions", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF1F2937))),
+        const Text("Quick Actions", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: [Color(0xFFF59E0B), Color(0xFFEF4444)]),
+            gradient: const LinearGradient(colors: [AppColors.warning, AppColors.error]),
             borderRadius: BorderRadius.circular(20),
           ),
           child: const Row(
@@ -507,118 +487,6 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildFeatureCard({
-    required String title,
-    required String subtitle,
-    required IconData icon,
-    required Gradient gradient,
-    required String badge,
-    required Color badgeColor,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          gradient: gradient,
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.1),
-              blurRadius: 20,
-              offset: const Offset(0, 8),
-            )
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(icon, color: Colors.white, size: 24),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: badgeColor,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(badge, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
-                ),
-              ],
-            ),
-            Flexible(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Text(
-                    subtitle,
-                    style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 11),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildResourceCard(IconData icon, String title, String subtitle, Color color, {required VoidCallback onTap}) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.grey.shade100),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(icon, color: color, size: 26),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-                  Text(subtitle, style: const TextStyle(color: Colors.grey, fontSize: 13)),
-                ],
-              ),
-            ),
-            const Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 16),
-
-          ],
-        ),
-      ),
     );
   }
 
@@ -658,18 +526,18 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF6366F1).withValues(alpha: 0.1) : Colors.transparent,
+          color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: isSelected ? const Color(0xFF6366F1) : Colors.grey.shade400, size: 24),
+            Icon(icon, color: isSelected ? AppColors.primary : Colors.grey.shade400, size: 24),
             const SizedBox(height: 4),
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? const Color(0xFF6366F1) : Colors.grey.shade400,
+                color: isSelected ? AppColors.primary : Colors.grey.shade400,
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
               ),
@@ -680,54 +548,4 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
     );
   }
   // Inside _DashboardScreenState
-
-  Widget _buildFeatureGrid() {
-    final List<Map<String, dynamic>> modules = [
-      {"title": "Book Mock", "subtitle": "Real Interviewer", "icon": Icons.videocam, "color": const Color(0xFF6366F1), "screen": const BookInterviewScreen()},
-      {"title": "Study Mode", "subtitle": "Knowledge Base", "icon": Icons.menu_book_rounded, "color": const Color(0xFF10B981), "screen": const QuestionsLibraryScreen()},
-      {"title": "AI Practice", "subtitle": "Timed Simulation", "icon": Icons.psychology, "color": const Color(0xFFF59E0B), "screen": const AIPracticeScreen()},
-      {"title": "Analyzer", "subtitle": "Resume Score", "icon": Icons.description, "color": const Color(0xFFEC4899), "screen": const ResumeAnalyzerScreen()},
-    ];
-
-    return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      sliver: SliverGrid(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2, crossAxisSpacing: 16, mainAxisSpacing: 16, childAspectRatio: 1.1,
-        ),
-        delegate: SliverChildBuilderDelegate(
-              (context, index) => _buildModuleCard(modules[index]),
-          childCount: modules.length,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildModuleCard(Map<String, dynamic> mod) {
-    return GestureDetector(
-      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => mod['screen'])),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: const Color(0xFFE5E7EB)),
-          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 10, offset: const Offset(0, 4))],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(color: mod['color'].withOpacity(0.1), borderRadius: BorderRadius.circular(10)),
-              child: Icon(mod['icon'], color: mod['color'], size: 24),
-            ),
-            const Spacer(),
-            Text(mod['title'], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-            Text(mod['subtitle'], style: const TextStyle(fontSize: 11, color: Colors.grey)),
-          ],
-        ),
-      ),
-    );
-  }
 }
