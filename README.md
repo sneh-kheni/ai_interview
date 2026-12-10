@@ -14,10 +14,12 @@ An AI-based interview preparation platform built to help students prepare for te
 ## Tech Stack
 
 - Python
-- Flask
 - Flutter
 - Generative AI APIs
 - Pandas and NumPy
+- Database - supabase
+- Speech to text convertor - groq api
+- Answer analyzer - groq api
 
 ## About
 
